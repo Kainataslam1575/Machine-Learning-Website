@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithm Comparison | ML Mathematics Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#071225;color:#edf3ff;line-height:1.7}
+header{padding:35px 7%;background:#101f3b;border-bottom:1px solid #263b5c}
+nav{margin-bottom:25px}
+nav a{color:#9fc5ff;text-decoration:none;margin-right:17px;font-size:14px}
+h1{font-size:34px;color:#fff}
+header p{color:#b8c8df;margin-top:8px}
+main{max-width:1150px;margin:auto;padding:35px 20px}
+h2{color:#64b5ff;margin:25px 0 15px}
+.intro,.panel{background:#10213d;border:1px solid #294365;border-radius:14px;padding:22px;margin-bottom:22px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:14px;text-align:left;border-bottom:1px solid #294365}
+th{color:#78c4ff;background:#172c4b}
+td{color:#dce7f8}
+tr:hover{background:#172c4b}
+select{width:100%;padding:12px;background:#071225;color:white;border:1px solid #5276a5;border-radius:8px;margin:8px 0 18px}
+button{padding:12px 20px;border:0;border-radius:8px;background:#2487ed;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#1265bd}
+.result{margin-top:18px;padding:18px;border-radius:10px;background:#0a304e;border:1px solid #3188c9}
+.small{color:#aebed3;font-size:13px}
+footer{text-align:center;padding:30px;color:#9fb0c8}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="foundations.html">Foundations</a>
+<a href="algorithms.html">Algorithms</a>
+<a href="visualizations.html">Visualizations</a>
+<a href="simulation-lab.html">Simulation Lab</a>
+<a href="what-if.html">What-If Lab</a>
+</nav>
+<h1>Algorithm Comparison Dashboard</h1>
+<p>Understand, compare and select machine learning algorithms using mathematical reasoning.</p>
+</header>
+
+<main>
+<section class="intro">
+<h2>Why Compare Algorithms?</h2>
+<p>Different machine learning algorithms solve different types of problems. Their performance depends on the dataset, feature relationships, noise, data size and evaluation method.</p>
+<p>This dashboard compares three important algorithms: Linear Regression, K-Nearest Neighbors and Decision Trees.</p>
+</section>
+
+<section class="panel">
+<h2>1. Mathematical Comparison</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Property</th><th>Linear Regression</th><th>KNN</th><th>Decision Tree</th></tr>
+<tr><td>Learning type</td><td>Supervised</td><td>Supervised</td><td>Supervised</td></tr>
+<tr><td>Main purpose</td><td>Predict continuous values</td><td>Classification / Regression</td><td>Classification / Regression</td></tr>
+<tr><td>Mathematical idea</td><td>Minimize squared errors</td><td>Distance calculation</td><td>Recursive feature splitting</td></tr>
+<tr><td>Core formula</td><td>y = mx + c</td><td>d = √Σ(xᵢ-yᵢ)²</td><td>Choose best split</td></tr>
+<tr><td>Interpretability</td><td>High</td><td>Moderate</td><td>High for small trees</td></tr>
+<tr><td>Nonlinear patterns</td><td>Limited without feature transformation</td><td>Can capture local patterns</td><td>Can capture nonlinear patterns</td></tr>
+<tr><td>Training approach</td><td>Estimate coefficients</td><td>Store training examples</td><td>Learn decision rules</td></tr>
+<tr><td>Important limitation</td><td>Assumes a linear relationship</td><td>Sensitive to scaling and choice of K</td><td>Can overfit without controls</td></tr>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<h2>2. Compare Three Algorithms</h2>
+<p>Select a problem situation to explore which algorithm may be a reasonable starting point.</p>
+
+<label>What type of output do you need?</label>
+<select id="task">
+<option value="continuous">Predict a numerical value</option>
+<option value="class">Predict a category</option>
+</select>
+
+<label>What is the relationship in your data?</label>
+<select id="pattern">
+<option value="linear">Approximately linear</option>
+<option value="nonlinear">Complex or nonlinear</option>
+<option value="unknown">Not sure</option>
+</select>
+
+<label>What is your priority?</label>
+<select id="priority">
+<option value="simple">Simple and interpretable model</option>
+<option value="flexible">Flexible pattern learning</option>
+<option value="local">Similarity to nearby examples</option>
+</select>
+
+<button onclick="recommend()">Compare Algorithms</button>
+<div id="result" class="result" style="display:none"></div>
+</section>
+
+<section class="panel">
+<h2>3. Understanding Model Selection</h2>
+<p><b>Linear Regression:</b> A useful baseline when the target is numerical and relationships are approximately linear.</p>
+<p><b>K-Nearest Neighbors:</b> Predicts using nearby training observations. Feature scaling and choosing K are important.</p>
+<p><b>Decision Tree:</b> Learns a sequence of feature-based decisions. Tree depth can help control overfitting.</p>
+</section>
+
+<section class="panel">
+<h2>4. Evaluation Metrics</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Metric</th><th>Meaning</th><th>Used for</th></tr>
+<tr><td>Accuracy</td><td>Correct predictions / Total predictions</td><td>Classification</td></tr>
+<tr><td>Precision</td><td>TP / (TP + FP)</td><td>Classification</td></tr>
+<tr><td>Recall</td><td>TP / (TP + FN)</td><td>Classification</td></tr>
+<tr><td>Mean Absolute Error</td><td>Average absolute prediction error</td><td>Regression</td></tr>
+<tr><td>Mean Squared Error</td><td>Average squared prediction error</td><td>Regression</td></tr>
+<tr><td>R-squared</td><td>Proportion of target variance explained</td><td>Regression</td></tr>
+</table>
+</div>
+<p class="small">A fair model comparison requires the same dataset, preprocessing, train/test split and evaluation metrics.</p>
+</section>
+
+<section class="panel">
+<h2>5. Important Research Principle</h2>
+<p>A model is not automatically better because it is more complex. Select models using validation results, mathematical assumptions, computational cost, interpretability and the real-world problem.</p>
+<p><b>Remember:</b> This dashboard is an educational comparison guide, not a live benchmark of trained models. Actual performance must be measured on a documented dataset.</p>
+</section>
+</main>
+
+<footer>Machine Learning Mathematics Lab | Website Competition 2026</footer>
+
+<script>
+function recommend(){
+const task=document.getElementById("task").value;
+const pattern=document.getElementById("pattern").value;
+const priority=document.getElementById("priority").value;
+let choices=[];
+
+if(task==="continuous"){
+choices.push("Linear Regression — a useful baseline for numerical prediction.");
+choices.push("KNN Regression — predicts from nearby examples.");
+choices.push("Decision Tree Regression — models nonlinear decision regions.");
+}else{
+choices.push("KNN Classification — classifies using nearby examples.");
+choices.push("Decision Tree Classification — creates interpretable decision rules.");
+choices.push("Linear Regression is generally not a standard classification choice; consider Logistic Regression instead.");
+}
+
+let suggestion;
+if(task==="continuous" && pattern==="linear"){
+suggestion="Start by testing Linear Regression.";
+}else if(priority==="local"){
+suggestion="Start by testing K-Nearest Neighbors (KNN).";
+}else if(priority==="simple"){
+suggestion="Start with an interpretable baseline such as Linear Regression for regression or a shallow Decision Tree for classification.";
+}else{
+suggestion="Test a Decision Tree and KNN, then compare their validation performance.";
+}
+
+if(pattern==="unknown"){
+suggestion+=" Explore the data and use validation results before choosing a final model.";
+}
+
+document.getElementById("result").style.display="block";
+document.getElementById("result").innerHTML=
+"<h3>Comparison Result</h3><p>"+suggestion+"</p><br><b>Algorithms to consider:</b><ul>"+choices.map(x=>"<li>"+x+"</li>").join("")+"</ul><br><p class='small'>This is a starting recommendation based on your selections, not a measured performance result.</p>";
+}
+</script>
+</body>
+</html>

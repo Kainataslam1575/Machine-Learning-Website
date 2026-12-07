@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Assessment Centre</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#071225;color:#edf3ff;line-height:1.7}
+header{padding:30px 7%;background:#10213d;border-bottom:1px solid #294365}
+nav a{color:#9fc5ff;text-decoration:none;margin-right:13px;font-size:14px}
+h1{font-size:32px;margin-top:20px}
+header p{color:#b8c8df}
+main{max-width:900px;margin:auto;padding:30px 20px}
+.panel,.question{background:#10213d;border:1px solid #294365;border-radius:12px;padding:20px;margin-bottom:18px}
+h2{color:#69baff;margin-bottom:12px}
+.question h3{color:#9bcfff;margin-bottom:12px}
+.option{display:block;padding:10px;margin:7px 0;background:#0b1930;border:1px solid #294365;border-radius:7px;cursor:pointer}
+.option:hover{background:#173858}
+input{margin-right:8px}
+button{padding:12px 20px;background:#2187ed;border:0;border-radius:7px;color:white;font-weight:bold;cursor:pointer;margin:6px 6px 6px 0}
+button:hover{background:#1265bd}
+.result{padding:18px;background:#0a304e;border:1px solid #3188c9;border-radius:9px;margin:18px 0;display:none}
+.explanation{font-size:14px;color:#a9c9e7;margin-top:8px}
+.correct{border-left:4px solid #28b879}
+.incorrect{border-left:4px solid #ef7a7a}
+.small{font-size:13px;color:#aebed3}
+footer{text-align:center;padding:30px;color:#9fb0c8}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="foundations.html">Foundations</a>
+<a href="algorithms.html">Algorithms</a>
+<a href="python-lab.html">Python Lab</a>
+<a href="datasets.html">Datasets</a>
+<a href="artifacts.html">Artifacts</a>
+</nav>
+<h1>Machine Learning Assessment Centre</h1>
+<p>Test your mathematical and machine learning knowledge.</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>Assessment Instructions</h2>
+<p>Answer all 30 multiple-choice questions. Each correct answer carries 1 mark. Incorrect or unanswered questions receive 0 marks.</p>
+<p class="small">Maximum score: 30 | One attempt per submission | You can review explanations after submitting.</p>
+</section>
+
+<div id="quiz"></div>
+
+<section class="panel">
+<button onclick="submitQuiz()">Submit Assessment</button>
+<button onclick="resetQuiz()">Reset Quiz</button>
+<div class="result" id="result"></div>
+</section>
+</main>
+
+<footer>Machine Learning Mathematics Lab | Assessment Centre | 2026</footer>
+
+<script>
+const questions=[
+{q:"What is Machine Learning?",o:["A database system","A field that learns patterns from data","A programming language","A computer network"],a:1,e:"Machine Learning develops algorithms that learn patterns from data."},
+{q:"Which is a supervised learning task?",o:["Clustering","Dimensionality reduction","Classification","Data compression"],a:2,e:"Classification learns from labeled examples."},
+{q:"What does a feature represent?",o:["An input variable","The final prediction only","An error metric","A model name"],a:0,e:"Features are input variables used by a model."},
+{q:"What is a target variable?",o:["A random number","The output to predict","A missing value","A training algorithm"],a:1,e:"The target is the response variable in supervised learning."},
+{q:"Why split data into training and testing sets?",o:["To delete data","To increase features","To evaluate generalization","To remove labels"],a:2,e:"The test set estimates performance on unseen observations."},
+{q:"What is the mean of 2, 4 and 6?",o:["2","3","4","6"],a:2,e:"Mean = (2+4+6)/3 = 4."},
+{q:"Which library is used for numerical arrays in Python?",o:["NumPy","Flask","Django","Requests"],a:0,e:"NumPy provides efficient multidimensional arrays."},
+{q:"Which library provides standard ML algorithms in Python?",o:["Pillow","Scikit-learn","BeautifulSoup","Tkinter"],a:1,e:"Scikit-learn provides estimators, preprocessing and evaluation tools."},
+{q:"What is the main goal of Linear Regression?",o:["Find clusters","Predict continuous values","Encrypt data","Detect web pages"],a:1,e:"Linear Regression models a relationship between inputs and a continuous target."},
+{q:"In y = mx + c, what does m represent?",o:["Intercept","Slope","Error","Target"],a:1,e:"m represents the slope of the line."},
+{q:"What does c represent in y = mx + c?",o:["Slope","Distance","Intercept","Probability"],a:2,e:"c is the value of y when x equals zero."},
+{q:"What does K represent in KNN?",o:["Number of features","Number of nearest neighbors","Number of datasets","Learning rate"],a:1,e:"K is the number of neighbors used for prediction."},
+{q:"Which distance is commonly used in KNN?",o:["Euclidean distance","Entropy only","Variance only","Gradient"],a:0,e:"Euclidean distance measures straight-line distance between points."},
+{q:"What is a small K in KNN often sensitive to?",o:["Local noise","File size only","Database names","Feature labels"],a:0,e:"A small K may create a complex boundary sensitive to noisy observations."},
+{q:"What is the basic assumption of Naive Bayes?",o:["All features are identical","Conditional independence of features given the class","Data must be sorted","There are no probabilities"],a:1,e:"Naive Bayes assumes conditional independence of features given the class."},
+{q:"What is Bayes' theorem used for?",o:["Updating probabilities","Sorting data","Drawing trees","Calculating file size"],a:0,e:"Bayes' theorem updates a probability using observed evidence."},
+{q:"Which algorithm uses a maximum-margin decision boundary?",o:["K-Means","SVM","PCA","Linear Regression"],a:1,e:"Support Vector Machines seek a separating boundary with a large margin."},
+{q:"What is a Decision Tree made of?",o:["Only matrices","Decision rules and branches","Random passwords","Distance tables only"],a:1,e:"A tree recursively splits observations using feature-based rules."},
+{q:"What is a common risk of a very deep Decision Tree?",o:["Underflow always","Overfitting","No predictions","Feature deletion"],a:1,e:"Deep trees may fit training noise and generalize poorly."},
+{q:"Random Forest combines:",o:["Multiple decision trees","Only linear equations","One data point","Only clusters"],a:0,e:"Random Forest aggregates predictions from multiple trees."},
+{q:"What is unsupervised learning?",o:["Learning from labeled targets","Learning patterns without target labels","Only testing models","Manual sorting"],a:1,e:"Unsupervised methods explore structure in unlabeled data."},
+{q:"What is the goal of K-Means?",o:["Find clusters","Predict house prices only","Calculate precision","Sort columns"],a:0,e:"K-Means partitions observations into K clusters around centroids."},
+{q:"What does PCA primarily do?",o:["Increase missing values","Reduce dimensionality","Create labels","Encrypt features"],a:1,e:"Principal Component Analysis projects data onto directions of high variance."},
+{q:"What is a principal component?",o:["A new direction formed from feature combinations","A class label","A missing value","A test score"],a:0,e:"Principal components are orthogonal directions that capture variance."},
+{q:"What does gradient descent minimize?",o:["A loss or objective function","The number of features always","The dataset name","The number of classes"],a:0,e:"Gradient descent updates parameters to reduce an objective function."},
+{q:"What is the learning rate?",o:["A data label","Step size of parameter updates","Number of samples","A confusion matrix value"],a:1,e:"The learning rate controls the size of each gradient update."},
+{q:"What does accuracy measure?",o:["Correct predictions divided by all predictions","False positives only","Training time","Number of features"],a:0,e:"Accuracy is (TP + TN) divided by all observations in binary classification."},
+{q:"What does precision measure?",o:["TP / (TP + FP)","TP / (TP + FN)","TN / (TN + FP)","FP / Total"],a:0,e:"Precision measures how many predicted positives are truly positive."},
+{q:"What does recall measure?",o:["TP / (TP + FP)","TP / (TP + FN)","TN / Total","FN / FP"],a:1,e:"Recall measures how many actual positives are correctly identified."},
+{q:"Why use cross-validation?",o:["To assess model stability across data splits","To delete features","To guarantee 100% accuracy","To avoid all preprocessing"],a:0,e:"Cross-validation evaluates performance over multiple training and validation splits."}
+];
+
+const quiz=document.getElementById("quiz");
+questions.forEach((q,i)=>{
+let section=document.createElement("section");
+section.className="question";
+let heading=document.createElement("h3");
+heading.textContent=(i+1)+". "+q.q;
+section.appendChild(heading);
+q.o.forEach((option,j)=>{
+let label=document.createElement("label");
+label.className="option";
+let radio=document.createElement("input");
+radio.type="radio";
+radio.name="q"+i;
+radio.value=j;
+label.appendChild(radio);
+label.appendChild(document.createTextNode(option));
+section.appendChild(label);
+});
+quiz.appendChild(section);
+});
+
+function submitQuiz(){
+let score=0,answered=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector('input[name="q'+i+'"]:checked');
+let section=quiz.children[i];
+section.classList.remove("correct","incorrect");
+let old=section.querySelector(".explanation");
+if(old)old.remove();
+if(selected)answered++;
+if(selected && Number(selected.value)===q.a){
+score++;
+section.classList.add("correct");
+}else{
+section.classList.add("incorrect");
+}
+let explanation=document.createElement("p");
+explanation.className="explanation";
+explanation.textContent=(selected && Number(selected.value)===q.a?"Correct. ":"Incorrect. Correct answer: "+q.o[q.a]+". ")+q.e;
+section.appendChild(explanation);
+});
+let percent=score/questions.length*100;
+let message=percent>=80?"Excellent work!":percent>=60?"Good effort. Keep practising.":"Keep learning and try again.";
+let result=document.getElementById("result");
+result.style.display="block";
+result.innerHTML="<h2>Assessment Result</h2><h3>"+score+" / 30 Marks ("+percent.toFixed(1)+"%)</h3><p>Answered: "+answered+" / 30</p><p>Correct: "+score+" | Incorrect or unanswered: "+(30-score)+"</p><p>"+message+"</p><p class='small'>Review the explanations below each question to strengthen your understanding.</p>";
+result.scrollIntoView({behavior:"smooth"});
+}
+function resetQuiz(){
+document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+document.querySelectorAll(".question").forEach(s=>{
+s.classList.remove("correct","incorrect");
+let e=s.querySelector(".explanation");
+if(e)e.remove();
+});
+let result=document.getElementById("result");
+result.style.display="none";
+result.innerHTML="";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>

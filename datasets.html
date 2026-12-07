@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Public Dataset Repository | ML Mathematics Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#071225;color:#edf3ff;line-height:1.7}
+header{padding:35px 7%;background:#10213d;border-bottom:1px solid #294365}
+nav a{color:#9fc5ff;text-decoration:none;margin-right:14px;font-size:14px}
+h1{font-size:34px;margin-top:20px}
+header p{color:#b8c8df}
+main{max-width:1150px;margin:auto;padding:30px 20px}
+.intro,.dataset,.guide{background:#10213d;border:1px solid #294365;border-radius:14px;padding:22px;margin-bottom:22px}
+h2{color:#69baff;margin-bottom:12px}
+h3{color:#9bcfff;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:20px}
+.tag{display:inline-block;background:#173d60;color:#a9d9ff;padding:4px 10px;border-radius:20px;font-size:12px;margin:4px 4px 8px 0}
+ul{padding-left:22px}
+li{margin:5px 0}
+a{color:#73c4ff}
+button{padding:11px 18px;background:#2187ed;border:0;border-radius:7px;color:white;font-weight:bold;cursor:pointer}
+input{width:100%;padding:12px;background:#071225;color:white;border:1px solid #5276a5;border-radius:7px;margin:10px 0 15px}
+.result{padding:14px;background:#0a304e;border-radius:8px;margin-top:12px}
+.small{font-size:13px;color:#aebed3}
+footer{text-align:center;padding:30px;color:#9fb0c8}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="foundations.html">Foundations</a>
+<a href="algorithms.html">Algorithms</a>
+<a href="data-lab.html">Data Lab</a>
+<a href="visualizations.html">Visualizations</a>
+<a href="artifacts.html">Artifacts</a>
+</nav>
+<h1>Public Dataset Repository</h1>
+<p>Explore real-world datasets for mathematical and machine learning experiments.</p>
+</header>
+
+<main>
+<section class="intro">
+<h2>Why Are Datasets Important?</h2>
+<p>Machine learning algorithms learn patterns from data. A dataset contains observations, features and often a target variable. Dataset selection, preprocessing and evaluation directly affect model quality.</p>
+<p><b>Feature (X):</b> An input variable used by a model.</p>
+<p><b>Target (y):</b> The output a supervised model attempts to predict.</p>
+<p><b>Sample:</b> One observation or row in a dataset.</p>
+</section>
+
+<div class="grid">
+
+<section class="dataset">
+<h2>Dataset 1: Iris</h2>
+<span class="tag">Classification</span><span class="tag">Biology</span><span class="tag">150 Samples</span>
+<p>A classic dataset containing measurements of iris flowers from three species.</p>
+<h3>Features (X)</h3>
+<ul>
+<li>Sepal length</li>
+<li>Sepal width</li>
+<li>Petal length</li>
+<li>Petal width</li>
+</ul>
+<h3>Target (y)</h3>
+<p>Flower species: Setosa, Versicolour or Virginica.</p>
+<h3>Possible algorithms</h3>
+<p>KNN, Decision Tree, Naive Bayes, Logistic Regression and SVM.</p>
+<h3>Mathematical application</h3>
+<p>Distance calculations, classification boundaries and probability-based classification.</p>
+<p class="small">4 continuous features; 3 classes with 50 observations each. No missing values reported by UCI.</p>
+<p><a href="https://archive.ics.uci.edu/dataset/53/iris" target="_blank" rel="noopener">Official UCI dataset and download ↗</a></p>
+</section>
+
+<section class="dataset">
+<h2>Dataset 2: Wine Quality</h2>
+<span class="tag">Classification</span><span class="tag">Regression</span><span class="tag">4,898 Samples</span>
+<p>Contains physicochemical measurements of red and white vinho verde wine samples from Portugal.</p>
+<h3>Features (X)</h3>
+<ul>
+<li>Fixed acidity and volatile acidity</li>
+<li>Citric acid and residual sugar</li>
+<li>Chlorides and sulphur dioxide</li>
+<li>Density, pH and sulphates</li>
+<li>Alcohol</li>
+</ul>
+<h3>Target (y)</h3>
+<p>Quality score from 0 to 10.</p>
+<h3>Possible algorithms</h3>
+<p>Random Forest, Decision Tree, Linear Regression, KNN and SVM.</p>
+<h3>Mathematical application</h3>
+<p>Regression, classification, feature selection and model evaluation.</p>
+<p class="small">UCI lists 4,898 instances and 12 features for this dataset entry. The combined red and white files contain additional observations.</p>
+<p><a href="https://archive.ics.uci.edu/dataset/186/wine+quality" target="_blank" rel="noopener">Official UCI dataset and download ↗</a></p>
+</section>
+
+<section class="dataset">
+<h2>Dataset 3: California Housing</h2>
+<span class="tag">Regression</span><span class="tag">Real World</span><span class="tag">20,640 Samples</span>
+<p>Housing and demographic information for California census block groups, derived from the 1990 census.</p>
+<h3>Features (X)</h3>
+<ul>
+<li>Median income</li>
+<li>House age</li>
+<li>Average rooms and bedrooms</li>
+<li>Population and average occupancy</li>
+<li>Latitude and longitude</li>
+</ul>
+<h3>Target (y)</h3>
+<p>Median house value, expressed in units of $100,000.</p>
+<h3>Possible algorithms</h3>
+<p>Linear Regression, Decision Tree Regression, Random Forest Regression and KNN Regression.</p>
+<h3>Mathematical application</h3>
+<p>Regression, error minimization, correlation and prediction evaluation.</p>
+<p class="small">20,640 observations, 8 predictive numeric features and no missing values reported in the scikit-learn description.</p>
+<p><a href="https://scikit-learn.org/stable/datasets/real_world.html" target="_blank" rel="noopener">Official scikit-learn dataset documentation ↗</a></p>
+</section>
+
+</div>
+
+<section class="guide">
+<h2>Dataset Selection Explorer</h2>
+<p>Choose your machine learning problem to find a suitable starting dataset.</p>
+<label>What problem do you want to solve?</label>
+<select id="problem" style="width:100%;padding:12px;background:#071225;color:white;border:1px solid #5276a5;border-radius:7px;margin:10px 0 15px">
+<option value="classification">Classification</option>
+<option value="regression">Regression</option>
+<option value="both">Explore both</option>
+</select>
+<button onclick="chooseDataset()">Find Dataset</button>
+<div class="result" id="recommendation">Your dataset suggestion will appear here.</div>
+</section>
+
+<section class="guide">
+<h2>Dataset Preparation Checklist</h2>
+<ul>
+<li>Understand the source and license.</li>
+<li>Inspect rows, columns and data types.</li>
+<li>Identify missing values and duplicates.</li>
+<li>Explore distributions and outliers.</li>
+<li>Separate features and target.</li>
+<li>Split training and testing data.</li>
+<li>Apply preprocessing using training data only.</li>
+<li>Evaluate using suitable metrics.</li>
+</ul>
+</section>
+
+<section class="guide">
+<h2>Python Example: Load Iris Dataset</h2>
+<pre style="white-space:pre-wrap;background:#071225;padding:15px;border-radius:8px;overflow:auto">
+from sklearn.datasets import load_iris
+
+iris = load_iris()
+
+X = iris.data
+y = iris.target
+
+print("Feature shape:", X.shape)
+print("Target shape:", y.shape)
+print("Features:", iris.feature_names)
+print("Classes:", iris.target_names)
+</pre>
+<p class="small">This code runs in a Python environment with scikit-learn installed. It is shown here as a reference example; it does not execute inside this website.</p>
+</section>
+
+<section class="guide">
+<h2>Research and Data Ethics</h2>
+<p>Always cite dataset sources, check their licenses and understand how data was collected. Historical datasets may not represent current conditions. Avoid treating correlation as proof of causation.</p>
+</section>
+</main>
+
+<footer>Machine Learning Mathematics Lab | Public Dataset Repository | 2026</footer>
+
+<script>
+function chooseDataset(){
+let p=document.getElementById("problem").value;
+let r=document.getElementById("recommendation");
+if(p==="classification"){
+r.innerHTML="<b>Suggested dataset: Iris</b><br>Start with KNN, Naive Bayes or Decision Tree. Target: flower species.<br><a href='https://archive.ics.uci.edu/dataset/53/iris' target='_blank' rel='noopener'>Open Iris dataset</a>";
+}else if(p==="regression"){
+r.innerHTML="<b>Suggested dataset: California Housing</b><br>Start with Linear Regression or Random Forest Regression. Target: median house value.<br><a href='https://scikit-learn.org/stable/datasets/real_world.html' target='_blank' rel='noopener'>Open dataset documentation</a>";
+}else{
+r.innerHTML="<b>Suggested datasets:</b><br>Iris for classification; Wine Quality for classification or regression; California Housing for regression.<br>Compare models using appropriate validation metrics.";
+}
+}
+</script>
+</body>
+</html>

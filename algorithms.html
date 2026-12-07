@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Algorithms | ML Universe</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.algorithm-hero {
+  padding: 75px 8%;
+  background: radial-gradient(circle at 80% 20%, #164b78, transparent 45%);
+}
+.algorithm-hero h1 { font-size: clamp(38px, 6vw, 65px); }
+.algorithm-hero p { max-width: 750px; color: #b8c8e3; }
+.search-box {
+  width: 100%; max-width: 500px; padding: 14px;
+  margin: 25px 0; border: 1px solid #345475;
+  border-radius: 8px; background: #101f38;
+  color: white; font-size: 16px;
+}
+.category { color: #54d6ff; margin: 35px 0 18px; }
+.algorithm-card {
+  display: flex; flex-direction: column;
+  min-height: 210px;
+}
+.algorithm-card button {
+  margin-top: auto; padding: 10px 14px;
+  background: #18bce9; border: none;
+  border-radius: 6px; font-weight: bold;
+  cursor: pointer; color: #061225;
+}
+.algorithm-card button:hover { background: #70e3ff; }
+.detail {
+  display: none; margin-top: 18px;
+  padding: 25px; background: #0c1b32;
+  border: 1px solid #345475; border-radius: 12px;
+}
+.detail.active { display: block; }
+.detail h3 { color: #54d6ff; margin: 15px 0 5px; }
+.detail p { color: #c0cde0; }
+.formula {
+  padding: 15px; margin: 12px 0;
+  background: #101f38; border-radius: 8px;
+  color: #70e3ff; font-size: 18px;
+}
+.back { color: #54d6ff; text-decoration: none; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ML UNIVERSE</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="algorithms.html">Algorithms</a>
+    <a href="index.html#foundations">Foundations</a>
+    <a href="index.html#artifacts">Artifacts</a>
+  </nav>
+</header>
+
+<section class="algorithm-hero">
+  <div class="tag">THE INTELLIGENCE COLLECTION</div>
+  <h1>Machine Learning<br><span>Algorithms</span></h1>
+  <p>
+    Explore the mathematical intelligence behind machine learning.
+    Understand algorithms through concepts, equations, applications
+    and interactive learning experiences.
+  </p>
+  <input class="search-box" id="searchInput"
+    type="search" placeholder="Search an algorithm...">
+</section>
+
+<main>
+<section>
+<h2 class="section-title">Supervised Learning</h2>
+<p class="intro">Learn from labeled examples to predict outcomes.</p>
+
+<div class="grid" id="supervised">
+
+<article class="card algorithm-card" data-name="linear regression">
+<h3>Linear Regression</h3>
+<p>Predict continuous numerical values by fitting a linear relationship between variables.</p>
+<button onclick="showDetail('linear')">Explore Algorithm →</button>
+</article>
+
+<article class="card algorithm-card" data-name="logistic regression">
+<h3>Logistic Regression</h3>
+<p>Estimate probabilities and classify observations into categories.</p>
+<button onclick="showDetail('logistic')">Explore Algorithm →</button>
+</article>
+
+<article class="card algorithm-card" data-name="knn k nearest neighbors">
+<h3>K-Nearest Neighbors</h3>
+<p>Classify new observations using the nearest training examples.</p>
+<button onclick="showDetail('knn')">Explore Algorithm →</button>
+</article>
+
+<article class="card algorithm-card" data-name="naive bayes">
+<h3>Naive Bayes</h3>
+<p>Use Bayes' theorem and conditional independence for probabilistic classification.</p>
+<button onclick="showDetail('bayes')">Explore Algorithm →</button>
+</article>
+
+<article class="card algorithm-card" data-name="support vector machine svm">
+<h3>Support Vector Machine</h3>
+<p>Find a decision boundary that separates classes with a maximum margin.</p>
+<button onclick="showDetail('svm')">Explore Algorithm →</button>
+</article>
+
+<article class="card algorithm-card" data-name="decision trees">
+<h3>Decision Trees</h3>
+<p>Make predictions through a sequence of feature-based decisions.</p>
+<button onclick="showDetail('tree')">Explore Algorithm →</button>
+</article>
+
+<article class="card algorithm-card" data-name="random forests">
+<h3>Random Forest</h3>
+<p>Combine multiple decision trees to improve prediction performance.</p>
+<button onclick="showDetail('forest')">Explore Algorithm →</button>
+</article>
+
+</div>
+
+<h2 class="section-title category">Unsupervised Learning</h2>
+<p class="intro">Discover hidden structures and patterns in unlabeled data.</p>
+
+<div class="grid">
+
+<article class="card algorithm-card" data-name="k means clustering">
+<h3>K-Means Clustering</h3>
+<p>Group observations into clusters based on their similarity.</p>
+<button onclick="showDetail('kmeans')">Explore Algorithm →</button>
+</article>
+
+<article class="card algorithm-card" data-name="principal component analysis pca">
+<h3>Principal Component Analysis</h3>
+<p>Reduce data dimensions while preserving important variation.</p>
+<button onclick="showDetail('pca')">Explore Algorithm →</button>
+</article>
+
+<article class="card algorithm-card" data-name="mds multidimensional scaling">
+<h3>Multidimensional Scaling</h3>
+<p>Represent similarities or distances between observations in lower dimensions.</p>
+<button onclick="showDetail('mds')">Explore Algorithm →</button>
+</article>
+
+<article class="card algorithm-card" data-name="isomap">
+<h3>Isomap</h3>
+<p>Discover nonlinear structure using geodesic distances.</p>
+<button onclick="showDetail('isomap')">Explore Algorithm →</button>
+</article>
+
+<article class="card algorithm-card" data-name="lle locally linear embedding">
+<h3>Locally Linear Embedding</h3>
+<p>Preserve local neighborhood relationships in lower-dimensional representations.</p>
+<button onclick="showDetail('lle')">Explore Algorithm →</button>
+</article>
+
+</div>
+
+<h2 class="section-title category">Integrated ML Pipeline</h2>
+<div class="grid">
+<article class="card algorithm-card" data-name="face detection">
+<h3>Face Detection Pipeline</h3>
+<p>Explore a complete computer vision pipeline for detecting faces in images.</p>
+<button onclick="showDetail('face')">Explore Pipeline →</button>
+</article>
+</div>
+
+<div class="detail" id="algorithmDetail">
+<h2 id="detailTitle">Algorithm Details</h2>
+<div id="detailContent"></div>
+<button onclick="closeDetail()" style="margin-top:20px;padding:10px 20px;cursor:pointer;">Close Details</button>
+</div>
+
+</section>
+</main>
+
+<footer>
+<p>ML UNIVERSE | Mathematics • Machine Learning • Innovation</p>
+<a class="back" href="index.html">← Back to Home</a>
+</footer>
+
+<script>
+const algorithms = {
+linear: {
+title: "Linear Regression",
+what: "A supervised learning algorithm that predicts a continuous dependent variable using one or more independent variables.",
+why: "It helps understand relationships between variables and predict numerical outcomes.",
+math: "y = β₀ + β₁x + ε",
+example: "Suppose house price y = 20 + 5x, where x is the number of rooms. For 4 rooms, predicted price = 20 + 5(4) = 40 units.",
+where: "House price prediction, sales forecasting and trend analysis.",
+when: "Use when the relationship is reasonably linear and the target variable is continuous.",
+limit: "Sensitive to outliers and may perform poorly when the true relationship is nonlinear."
+},
+logistic: {
+title: "Logistic Regression",
+what: "A supervised classification algorithm that estimates the probability of a class.",
+why: "It converts a linear combination of features into a probability between zero and one.",
+math: "P(Y=1|X) = 1 / (1 + e⁻ᶻ), where z = β₀ + β₁x₁ + ...",
+example: "If z = 0, predicted probability = 0.5. A threshold of 0.5 assigns the positive class.",
+where: "Spam detection, risk classification and medical screening.",
+when: "Use for classification when a probabilistic linear decision boundary is suitable.",
+limit: "May not capture complex nonlinear boundaries without feature transformations."
+},
+knn: {
+title: "K-Nearest Neighbors",
+what: "A supervised algorithm that predicts using the closest training observations.",
+why: "Similar observations often have similar labels or outcomes.",
+math: "d(x,y) = √Σ(xᵢ-yᵢ)²",
+example: "For points (1,2) and (4,6), Euclidean distance = √(9+16) = 5.",
+where: "Pattern recognition, recommendation and classification.",
+when: "Use when nearby observations are expected to be similar.",
+limit: "Prediction can be slow on large datasets and feature scaling matters."
+},
+bayes: {
+title: "Naive Bayes",
+what: "A probabilistic classifier based on Bayes' theorem with a conditional independence assumption.",
+why: "It provides fast classification, especially for high-dimensional text data.",
+math: "P(C|X) = P(X|C)P(C) / P(X)",
+example: "If P(Spam)=0.4, P(Word|Spam)=0.8, P(Word)=0.5, then P(Spam|Word)=0.64.",
+where: "Email spam filtering, sentiment analysis and document classification.",
+when: "Use when a fast probabilistic baseline is needed.",
+limit: "The independence assumption may be unrealistic for correlated features."
+},
+svm: {
+title: "Support Vector Machine",
+what: "A supervised learning algorithm that finds a separating boundary with a large margin.",
+why: "A large margin can improve generalization to unseen data.",
+math: "Decision boundary: wᵀx + b = 0",
+example: "A point is classified according to the sign of wᵀx + b.",
+where: "Text classification, image recognition and pattern analysis.",
+when: "Use for classification or regression with suitable kernels and feature scaling.",
+limit: "Parameter selection and large datasets can make training challenging."
+},
+tree: {
+title: "Decision Trees",
+what: "A model that divides data into smaller groups using feature-based rules.",
+why: "It produces understandable decisions and can model nonlinear relationships.",
+math: "Entropy = -Σ pᵢ log₂(pᵢ)",
+example: "For two equally likely classes, entropy = -0.5log₂(0.5)-0.5log₂(0.5)=1 bit.",
+where: "Customer segmentation, credit decisions and classification.",
+when: "Use when interpretability and nonlinear decision rules are important.",
+limit: "Deep trees can overfit training data."
+},
+forest: {
+title: "Random Forest",
+what: "An ensemble learning method that combines many decision trees.",
+why: "Averaging or voting across trees can reduce variance and improve stability.",
+math: "Regression: ŷ = (1/B)Σ fᵦ(x). Classification: majority vote.",
+example: "If five trees predict A, A, B, A, B, the forest predicts A.",
+where: "Fraud detection, forecasting and customer behavior prediction.",
+when: "Use as a strong general-purpose model for structured datasets.",
+limit: "Less interpretable than a single decision tree and may require more computation."
+},
+kmeans: {
+title: "K-Means Clustering",
+what: "An unsupervised algorithm that partitions observations into K clusters.",
+why: "It helps discover natural groupings in unlabeled data.",
+math: "J = Σₖ Σₓ∈Cₖ ||x - μₖ||²",
+example: "For points 2 and 4 in one cluster, their mean centroid is (2+4)/2 = 3.",
+where: "Customer segmentation, image compression and grouping.",
+when: "Use when the number of clusters K is chosen and distance-based groups are meaningful.",
+limit: "Sensitive to initialization, scaling and outliers."
+},
+pca: {
+title: "Principal Component Analysis",
+what: "A linear dimensionality reduction technique that transforms data into principal components.",
+why: "It can reduce complexity while preserving as much variance as possible.",
+math: "Covariance matrix: Σ = (1/(n-1))XᵀX",
+example: "The first principal component is the direction of maximum data variance.",
+where: "Visualization, compression and preprocessing.",
+when: "Use when correlated numerical features need a lower-dimensional representation.",
+limit: "Principal components may be difficult to interpret and PCA captures linear structure."
+},
+mds: {
+title: "Multidimensional Scaling",
+what: "A dimensionality reduction method that represents pairwise distances in a lower-dimensional space.",
+why: "It makes relationships between observations easier to visualize.",
+math: "Minimize stress = Σᵢⱼ(dᵢⱼ - δᵢⱼ)²",
+example: "Objects with smaller dissimilarities should appear closer in the map.",
+where: "Similarity visualization and exploratory data analysis.",
+when: "Use when pairwise distances or dissimilarities are available.",
+limit: "Computationally expensive for large datasets and results depend on initialization."
+},
+isomap: {
+title: "Isomap",
+what: "A nonlinear dimensionality reduction method based on neighborhood graphs and geodesic distances.",
+why: "It can reveal curved manifold structures in high-dimensional data.",
+math: "Approximate geodesic distances using shortest paths in a neighborhood graph.",
+example: "A curved surface can be unfolded using distances along its surface.",
+where: "Nonlinear data visualization and manifold learning.",
+when: "Use when data lies near a smooth nonlinear manifold.",
+limit: "Sensitive to neighborhood size and noisy connections."
+},
+lle: {
+title: "Locally Linear Embedding",
+what: "A nonlinear dimensionality reduction method that preserves local reconstruction relationships.",
+why: "It can reveal lower-dimensional structure while retaining local neighborhoods.",
+math: "Minimize Σᵢ ||xᵢ - Σⱼ wᵢⱼxⱼ||² while preserving weights in the embedding.",
+example: "Nearby points are reconstructed using weighted combinations of their neighbors.",
+where: "Manifold visualization and exploratory analysis.",
+when: "Use when local geometry is more important than global distances.",
+limit: "Sensitive to neighborhood selection and noise."
+},
+face: {
+title: "Face Detection Pipeline",
+what: "An integrated computer vision workflow that identifies face locations in images.",
+why: "It demonstrates how data processing and machine learning can work together.",
+math: "Image → Preprocessing → Feature Extraction → Detection → Bounding Boxes",
+example: "An image is processed, candidate face regions are evaluated, and detected locations are marked.",
+where: "Photo organization, access systems and computer vision applications.",
+when: "Use when a system needs to locate faces in images.",
+limit: "Lighting, pose, image quality and model bias can affect detection performance."
+}
+};
+
+function showDetail(key) {
+  const a = algorithms[key];
+  if (!a) return;
+
+  document.getElementById("detailTitle").textContent = a.title;
+  document.getElementById("detailContent").innerHTML = `
+    <h3>What is it?</h3><p>${a.what}</p>
+    <h3>Why is it used?</h3><p>${a.why}</p>
+    <h3>Mathematical foundation</h3><div class="formula">${a.math}</div>
+    <h3>Worked example</h3><p>${a.example}</p>
+    <h3>Where is it used?</h3><p>${a.where}</p>
+    <h3>When should it be used?</h3><p>${a.when}</p>
+    <h3>Limitations</h3><p>${a.limit}</p>
+  `;
+  const panel = document.getElementById("algorithmDetail");
+  panel.classList.add("active");
+  panel.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function closeDetail() {
+  document.getElementById("algorithmDetail").classList.remove("active");
+}
+
+document.getElementById("searchInput").addEventListener("input", function() {
+  const query = this.value.toLowerCase().trim();
+  document.querySelectorAll(".algorithm-card").forEach(card => {
+    card.style.display = card.dataset.name.includes(query) ? "flex" : "none";
+  });
+});
+</script>
+
+</body>
+</html>

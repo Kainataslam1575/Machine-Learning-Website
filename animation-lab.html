@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animation Lab | Machine Learning</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071225;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:22px 7%;background:#0c1c35;border-bottom:1px solid #245276}
+nav a{color:#7de3ff;text-decoration:none;margin-right:15px;font-weight:bold}
+.hero{text-align:center;padding:45px 7%;background:linear-gradient(120deg,#12345b,#071225)}
+.hero h1{color:#7de3ff;font-size:36px}
+.container{padding:30px 7%}
+.panel{background:#102440;border:1px solid #245276;border-radius:12px;padding:22px;margin-bottom:22px}
+canvas{width:100%;height:240px;background:#071225;border-radius:8px}
+button{padding:11px 17px;border:0;border-radius:7px;background:#08b9dc;color:#061426;font-weight:bold;cursor:pointer;margin:5px}
+button:hover{background:#7de3ff}
+.status{color:#7de3ff;font-weight:bold}
+footer{text-align:center;padding:25px;background:#0c1c35;color:#a9bdd5}
+</style>
+</head>
+<body>
+
+<header>
+<h2>MATHEMATICS × MACHINE LEARNING</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="foundations.html">Foundations</a>
+<a href="algorithms.html">Algorithms</a>
+<a href="data-lab.html">Data Lab</a>
+<a href="visualizations.html">Visualizations</a>
+<a href="animation-lab.html">Animation Lab</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Machine Learning Animation Lab</h1>
+<p>Understand machine learning algorithms through animated mathematical processes.</p>
+</section>
+
+<section class="container" id="animations"></section>
+
+<footer>
+<p>Machine Learning Website Competition 2026</p>
+<p>From Mathematical Knowledge to Interactive Digital Artifacts</p>
+</footer>
+
+<script>
+const animations=[
+{title:"1. Linear Regression Learning",desc:"Watch a regression line move towards the data points.",type:"regression"},
+{title:"2. Gradient Descent",desc:"Observe how the algorithm moves towards a minimum loss.",type:"gradient"},
+{title:"3. KNN Classification",desc:"See how nearby points influence a new observation.",type:"knn"},
+{title:"4. K-Means Clustering",desc:"Watch data points form groups around cluster centers.",type:"kmeans"},
+{title:"5. Decision Tree Splitting",desc:"Observe how a dataset is divided into smaller groups.",type:"tree"},
+{title:"6. Random Forest Voting",desc:"Watch multiple decision trees vote for a prediction.",type:"forest"},
+{title:"7. PCA Transformation",desc:"Explore how high-dimensional data can be projected onto a new axis.",type:"pca"},
+{title:"8. Neural Network Learning",desc:"Visualize information moving through network layers.",type:"network"}
+];
+
+const states={};
+const container=document.getElementById("animations");
+
+animations.forEach((a,i)=>{
+container.innerHTML+=`
+<div class="panel">
+<h2>${a.title}</h2>
+<p>${a.desc}</p>
+<canvas id="canvas${i}" width="900" height="240"></canvas>
+<div>
+<button onclick="play(${i})">▶ Play</button>
+<button onclick="pause(${i})">Ⅱ Pause</button>
+<button onclick="reset(${i})">↺ Reset</button>
+<span class="status" id="status${i}">Ready</span>
+</div>
+</div>`;
+states[i]={frame:0,running:false,raf:null};
+});
+
+function draw(i){
+const a=animations[i];
+const canvas=document.getElementById("canvas"+i);
+const ctx=canvas.getContext("2d");
+const w=canvas.width,h=canvas.height;
+const f=states[i].frame;
+ctx.clearRect(0,0,w,h);
+
+if(a.type==="regression"){
+ctx.fillStyle="#08b9dc";
+[[120,170],[230,140],[340,120],[450,90],[560,65],[680,45]].forEach(p=>{
+ctx.beginPath();ctx.arc(p[0],p[1],7,0,7);ctx.fill();
+});
+ctx.strokeStyle="#ffb547";ctx.lineWidth=4;ctx.beginPath();
+ctx.moveTo(70,200-f*.9);ctx.lineTo(800,190-f*1.3);ctx.stroke();
+}
+else if(a.type==="gradient"){
+ctx.strokeStyle="#7de3ff";ctx.lineWidth=3;ctx.beginPath();
+for(let x=0;x<900;x++){
+let y=35+Math.pow((x-450)/90,2)*1.6;
+if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+}
+ctx.stroke();
+let x=100+((f*5)%700);
+let y=35+Math.pow((x-450)/90,2)*1.6;
+ctx.fillStyle="#ffb547";ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill();
+}
+else if(a.type==="knn"){
+for(let j=0;j<12;j++){
+let x=120+(j%4)*65,y=55+Math.floor(j/4)*55;
+ctx.fillStyle="#08b9dc";ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();
+}
+for(let j=0;j<12;j++){
+let x=570+(j%4)*65,y=55+Math.floor(j/4)*55;
+ctx.fillStyle="#ffb547";ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();
+}
+ctx.fillStyle="#ffffff";ctx.beginPath();
+ctx.arc(420,120,11,0,7);ctx.fill();
+ctx.strokeStyle="#a78bfa";ctx.lineWidth=2;
+ctx.beginPath();ctx.arc(420,120,30+(f%5)*12,0,7);ctx.stroke();
+}
+else if(a.type==="kmeans"){
+let centers=[[220,120],[650,120]];
+centers.forEach((c,j)=>{
+ctx.fillStyle=j?"#ffb547":"#08b9dc";
+for(let p=0;p<15;p++){
+let angle=p*2.4+f*.03;
+let r=20+(p%5)*10;
+ctx.beginPath();ctx.arc(c[0]+Math.cos(angle)*r,c[1]+Math.sin(angle)*r,5,0,7);ctx.fill();
+}
+ctx.fillStyle="#ffffff";ctx.fillRect(c[0]-5,c[1]-5,10,10);
+});
+}
+else if(a.type==="tree"){
+ctx.strokeStyle="#7de3ff";ctx.lineWidth=3;
+ctx.beginPath();ctx.moveTo(450,35);ctx.lineTo(250,100);ctx.lineTo(150,180);ctx.moveTo(250,100);ctx.lineTo(350,180);ctx.moveTo(450,35);ctx.lineTo(650,100);ctx.lineTo(550,180);ctx.moveTo(650,100);ctx.lineTo(750,180);ctx.stroke();
+ctx.fillStyle="#ffb547";
+[[450,35],[250,100],[650,100],[150,180],[350,180],[550,180],[750,180]].forEach((p,j)=>{
+if(j<=Math.min(6,Math.floor(f/15))){ctx.beginPath();ctx.arc(p[0],p[1],12,0,7);ctx.fill();}
+});
+}
+else if(a.type==="forest"){
+for(let j=0;j<5;j++){
+let x=100+j*170;
+ctx.strokeStyle="#7de3ff";ctx.lineWidth=2;
+ctx.beginPath();ctx.moveTo(x,45);ctx.lineTo(x-35,110);ctx.moveTo(x,45);ctx.lineTo(x+35,110);ctx.stroke();
+ctx.fillStyle="#08b9dc";ctx.beginPath();ctx.arc(x,45,12,0,7);ctx.fill();
+ctx.fillStyle="#ffb547";ctx.beginPath();ctx.arc(x-35,110,9,0,7);ctx.fill();
+ctx.beginPath();ctx.arc(x+35,110,9,0,7);ctx.fill();
+if(j<Math.floor(f/12)%6){ctx.fillStyle="#ffffff";ctx.fillText("✓",x,165);}
+}
+ctx.fillStyle="#7de3ff";ctx.font="20px Arial";ctx.fillText("Majority vote → Prediction",300,215);
+}
+else if(a.type==="pca"){
+ctx.strokeStyle="#34516e";
+for(let j=0;j<20;j++){
+let x=120+j*32,y=170-j*5+Math.sin(j)*25;
+ctx.fillStyle="#08b9dc";ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();
+}
+ctx.strokeStyle="#ffb547";ctx.lineWidth=4;
+ctx.beginPath();ctx.moveTo(120,190);ctx.lineTo(780,45);ctx.stroke();
+ctx.fillStyle="#ffffff";ctx.font="18px Arial";
+ctx.fillText("Principal Component Direction",300,220);
+}
+else if(a.type==="network"){
+let layers=[3,4,3,2],xs=[130,340,560,770];
+for(let l=0;l<layers.length-1;l++){
+for(let n=0;n<layers[l];n++){
+for(let m=0;m<layers[l+1];m++){
+let y1=120+(n-(layers[l]-1)/2)*65;
+let y2=120+(m-(layers[l+1]-1)/2)*65;
+ctx.strokeStyle="#34516e";ctx.lineWidth=2;
+ctx.beginPath();ctx.moveTo(xs[l],y1);ctx.lineTo(xs[l+1],y2);ctx.stroke();
+}
+}
+}
+layers.forEach((count,l)=>{
+for(let n=0;n<count;n++){
+let y=120+(n-(count-1)/2)*65;
+ctx.fillStyle=(l*4+n<=f%12)?"#ffb547":"#08b9dc";
+ctx.beginPath();ctx.arc(xs[l],y,13,0,7);ctx.fill();
+}
+});
+}
+}
+
+function play(i){
+if(states[i].running)return;
+states[i].running=true;
+document.getElementById("status"+i).textContent="Playing";
+function step(){
+if(!states[i].running)return;
+states[i].frame++;
+draw(i);
+states[i].raf=requestAnimationFrame(step);
+}
+states[i].raf=requestAnimationFrame(step);
+}
+function pause(i){
+states[i].running=false;
+cancelAnimationFrame(states[i].raf);
+document.getElementById("status"+i).textContent="Paused";
+}
+function reset(i){
+pause(i);
+states[i].frame=0;
+draw(i);
+document.getElementById("status"+i).textContent="Ready";
+}
+animations.forEach((a,i)=>draw(i));
+</script>
+</body>
+</html>

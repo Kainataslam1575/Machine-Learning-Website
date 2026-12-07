@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What-If Playground | ML Competition</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071225;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:22px 7%;background:#0c1c35;border-bottom:1px solid #245276}
+nav a{color:#7de3ff;text-decoration:none;margin-right:14px;font-weight:bold}
+.hero{text-align:center;padding:45px 7%;background:linear-gradient(120deg,#12345b,#071225)}
+.hero h1{color:#7de3ff;font-size:36px}
+.container{padding:30px 7%}
+.panel{background:#102440;border:1px solid #245276;border-radius:12px;padding:22px;margin-bottom:20px}
+input[type=range]{width:100%;accent-color:#08b9dc}
+.result{color:#7de3ff;font-size:17px;font-weight:bold;margin-top:12px}
+.number{color:#ffb547;font-size:22px}
+footer{text-align:center;padding:25px;background:#0c1c35;color:#a9bdd5}
+</style>
+</head>
+<body>
+
+<header>
+<h2>MATHEMATICS × MACHINE LEARNING</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="foundations.html">Foundations</a>
+<a href="algorithms.html">Algorithms</a>
+<a href="data-lab.html">Data Lab</a>
+<a href="visualizations.html">Visualizations</a>
+<a href="animation-lab.html">Animation Lab</a>
+<a href="simulation-lab.html">Simulation Lab</a>
+<a href="what-if.html">What-If</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>What-If Playground</h1>
+<p>Change mathematical parameters and explore how machine learning behavior responds.</p>
+</section>
+
+<section class="container" id="experiments"></section>
+
+<footer>
+<p>Machine Learning Website Competition 2026</p>
+<p>From Mathematical Knowledge to Interactive Digital Artifacts</p>
+</footer>
+
+<script>
+const experiments=[
+{title:"1. What if Dataset Size Increases?",desc:"Explore how sample size can affect the uncertainty of a sample mean.",min:10,max:1000,value:100,unit:"samples",run:v=>`Illustrative standard error: ${ (1/Math.sqrt(v)).toFixed(4)} (assuming population standard deviation = 1). Larger samples reduce sampling uncertainty.`},
+{title:"2. What if Learning Rate Changes?",desc:"A large learning rate may overshoot the minimum.",min:0.01,max:1,value:0.1,step:0.01,unit:"learning rate",run:v=>{let w=10;for(let i=0;i<10;i++)w-=v*2*(w-3);return `After 10 gradient descent steps: w = ${w.toFixed(4)}, loss = ${((w-3)**2).toFixed(5)}. Very large rates can diverge.`}},
+{title:"3. What if K Changes in KNN?",desc:"Explore how the number of neighbors affects a majority vote.",min:1,max:9,value:3,unit:"neighbors",run:v=>{let k=Math.round(v);return `K = ${k}. An odd K reduces ties in binary classification. The prediction depends on the actual nearby training points.`}},
+{title:"4. What if Missing Values Increase?",desc:"Explore the percentage of missing entries in a dataset.",min:0,max:90,value:10,unit:"% missing",run:v=>`${v}% of entries are missing. More missing data can reduce usable information. Consider imputation or appropriate row/column removal.`},
+{title:"5. What if Features Are Scaled?",desc:"See why scaling matters for distance-based algorithms.",min:1,max:1000,value:100,unit:"scale ratio",run:v=>`Feature scale ratio = ${v}. Large differences in feature scales can dominate Euclidean distance. Standardization can help KNN and SVM.`},
+{title:"6. What if Training Data Is Imbalanced?",desc:"Explore class distribution and the accuracy of a majority-class baseline.",min:50,max:99,value:90,unit:"% majority class",run:v=>`Majority-class baseline accuracy = ${v}%. Accuracy alone may be misleading. Also examine precision, recall, F1-score and the confusion matrix.`},
+{title:"7. What if Decision Tree Depth Increases?",desc:"Explore the trade-off between model complexity and overfitting risk.",min:1,max:20,value:5,unit:"tree depth",run:v=>`Maximum depth = ${v}. Greater depth allows more complex decision boundaries but can increase overfitting risk. Validate on unseen data.`},
+{title:"8. What if Outliers Are Added?",desc:"Explore the effect of an extreme observation on the mean.",min:0,max:1000,value:100,unit:"outlier value",run:v=>{let mean=(10+12+14+16+v)/5;return `Dataset: 10, 12, 14, 16, ${v}. New mean = ${mean.toFixed(2)}. The mean is sensitive to extreme values.`}},
+{title:"9. What if Number of Clusters Changes?",desc:"Explore the requested number of groups in K-Means.",min:2,max:10,value:3,unit:"clusters",run:v=>`K = ${v}. K-Means will seek ${v} cluster centers. The appropriate K should be assessed using methods such as the elbow method and silhouette score.`},
+{title:"10. What if Model Complexity Increases?",desc:"Explore a conceptual bias-variance trade-off.",min:1,max:10,value:5,unit:"complexity level",run:v=>{let bias=(11-v)*5;let variance=v*5;return `Illustrative bias score: ${bias}. Illustrative variance score: ${variance}. These are conceptual scores, not measured model performance.`}}
+];
+
+const root=document.getElementById("experiments");
+experiments.forEach((e,i)=>{
+root.innerHTML+=`
+<div class="panel">
+<h2>${e.title}</h2>
+<p>${e.desc}</p>
+<label>Parameter: <span class="number" id="value${i}">${e.value}</span> ${e.unit}</label>
+<input type="range" id="range${i}" min="${e.min}" max="${e.max}" step="${e.step||1}" value="${e.value}">
+<div class="result" id="result${i}"></div>
+</div>`;
+});
+
+experiments.forEach((e,i)=>{
+const slider=document.getElementById("range"+i);
+function update(){
+let v=Number(slider.value);
+document.getElementById("value"+i).textContent=v;
+document.getElementById("result"+i).textContent=e.run(v);
+}
+slider.addEventListener("input",update);
+update();
+});
+</script>
+</body>
+</html>

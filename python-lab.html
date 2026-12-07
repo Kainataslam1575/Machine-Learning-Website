@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python & Scikit-learn Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#071225;color:#edf3ff;line-height:1.7}
+header{padding:35px 7%;background:#10213d;border-bottom:1px solid #294365}
+nav a{color:#9fc5ff;text-decoration:none;margin-right:13px;font-size:14px}
+h1{font-size:34px;margin-top:20px}
+header p{color:#b8c8df}
+main{max-width:1100px;margin:auto;padding:30px 20px}
+.intro,.example{background:#10213d;border:1px solid #294365;border-radius:13px;padding:22px;margin-bottom:20px}
+h2{color:#69baff;margin-bottom:12px}
+h3{color:#9bcfff;margin-bottom:8px}
+pre{white-space:pre-wrap;overflow-x:auto;background:#06101e;padding:16px;border-radius:8px;color:#b8e2ff;margin:14px 0;font-size:13px}
+button{padding:10px 16px;background:#2187ed;border:0;border-radius:7px;color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+button:hover{background:#1265bd}
+.small{font-size:13px;color:#aebed3}
+.search{width:100%;padding:13px;background:#071225;border:1px solid #5276a5;color:white;border-radius:8px;margin:12px 0 22px}
+.result{padding:13px;background:#0a304e;border-radius:8px;margin-top:10px}
+footer{text-align:center;padding:30px;color:#9fb0c8}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="foundations.html">Foundations</a>
+<a href="algorithms.html">Algorithms</a>
+<a href="datasets.html">Datasets</a>
+<a href="artifacts.html">Artifacts</a>
+<a href="comparison.html">Comparison</a>
+</nav>
+<h1>Python & Scikit-learn Lab</h1>
+<p>Learn machine learning through practical Python examples.</p>
+</header>
+
+<main>
+<section class="intro">
+<h2>Why Python for Machine Learning?</h2>
+<p>Python provides libraries for numerical computation, data analysis, visualization and machine learning. Scikit-learn provides consistent tools for preprocessing, model training, prediction and evaluation.</p>
+<p><b>Requirements:</b> Python 3, NumPy, Pandas, Matplotlib and Scikit-learn.</p>
+<p class="small">These are copyable educational examples. Code runs in a Python environment, not directly inside this webpage.</p>
+</section>
+
+<input class="search" id="search" placeholder="Search examples..." oninput="filterExamples()">
+
+<div id="examples">
+
+<section class="example">
+<h3>1. Load the Iris Dataset</h3>
+<p>Load a built-in classification dataset.</p>
+<pre id="code1">from sklearn.datasets import load_iris
+
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+print(X.shape)
+print(iris.target_names)</pre>
+<button onclick="copyCode('code1',this)">Copy Code</button>
+</section>
+
+<section class="example">
+<h3>2. Split Data into Training and Testing</h3>
+<p>Use separate data to evaluate generalization.</p>
+<pre id="code2">from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42,
+    stratify=y
+)
+
+print(X_train.shape, X_test.shape)</pre>
+<button onclick="copyCode('code2',this)">Copy Code</button>
+</section>
+
+<section class="example">
+<h3>3. Feature Scaling</h3>
+<p>Standardize features using training data statistics.</p>
+<pre id="code3">from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+print(X_train_scaled[:5])</pre>
+<button onclick="copyCode('code3',this)">Copy Code</button>
+</section>
+
+<section class="example">
+<h3>4. K-Nearest Neighbors</h3>
+<p>Classify observations using nearby training examples.</p>
+<pre id="code4">from sklearn.neighbors import KNeighborsClassifier
+
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train_scaled, y_train)
+
+predictions = model.predict(X_test_scaled)
+print(predictions)</pre>
+<button onclick="copyCode('code4',this)">Copy Code</button>
+</section>
+
+<section class="example">
+<h3>5. Naive Bayes</h3>
+<p>Use Gaussian Naive Bayes for continuous features.</p>
+<pre id="code5">from sklearn.naive_bayes import GaussianNB
+
+nb = GaussianNB()
+nb.fit(X_train, y_train)
+
+predictions_nb = nb.predict(X_test)
+print(predictions_nb)</pre>
+<button onclick="copyCode('code5',this)">Copy Code</button>
+</section>
+
+<section class="example">
+<h3>6. Logistic Regression</h3>
+<p>Train a probabilistic classification model.</p>
+<pre id="code6">from sklearn.linear_model import LogisticRegression
+
+lr = LogisticRegression(max_iter=1000)
+lr.fit(X_train_scaled, y_train)
+
+predictions_lr = lr.predict(X_test_scaled)
+print(predictions_lr)</pre>
+<button onclick="copyCode('code6',this)">Copy Code</button>
+</section>
+
+<section class="example">
+<h3>7. Decision Tree</h3>
+<p>Learn decision rules from features.</p>
+<pre id="code7">from sklearn.tree import DecisionTreeClassifier
+
+tree = DecisionTreeClassifier(
+    max_depth=3, random_state=42
+)
+tree.fit(X_train, y_train)
+
+predictions_tree = tree.predict(X_test)
+print(predictions_tree)</pre>
+<button onclick="copyCode('code7',this)">Copy Code</button>
+</section>
+
+<section class="example">
+<h3>8. Random Forest</h3>
+<p>Combine multiple decision trees.</p>
+<pre id="code8">from sklearn.ensemble import RandomForestClassifier
+
+forest = RandomForestClassifier(
+    n_estimators=100, random_state=42
+)
+forest.fit(X_train, y_train)
+
+predictions_forest = forest.predict(X_test)
+print(predictions_forest)</pre>
+<button onclick="copyCode('code8',this)">Copy Code</button>
+</section>
+
+<section class="example">
+<h3>9. Model Evaluation</h3>
+<p>Measure accuracy, precision, recall and F1-score.</p>
+<pre id="code9">from sklearn.metrics import (
+    accuracy_score, classification_report
+)
+
+print("Accuracy:",
+      accuracy_score(y_test, predictions_forest))
+
+print(classification_report(
+    y_test, predictions_forest
+))</pre>
+<button onclick="copyCode('code9',this)">Copy Code</button>
+</section>
+
+<section class="example">
+<h3>10. Linear Regression</h3>
+<p>Predict a continuous target using a linear model.</p>
+<pre id="code10">from sklearn.datasets import make_regression
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+
+Xr, yr = make_regression(
+    n_samples=100, n_features=2,
+    noise=10, random_state=42
+)
+
+A, B, a, b = train_test_split(
+    Xr, yr, test_size=0.2, random_state=42
+)
+
+reg = LinearRegression()
+reg.fit(A, a)
+
+pred = reg.predict(B)
+print("MSE:", mean_squared_error(b, pred))</pre>
+<button onclick="copyCode('code10',this)">Copy Code</button>
+</section>
+
+</div>
+
+<section class="intro">
+<h2>Important Machine Learning Workflow</h2>
+<p>Data Collection → Preprocessing → Feature Engineering → Train/Test Split → Model Training → Prediction → Evaluation.</p>
+<p>Always fit preprocessing steps on training data only. Use validation or cross-validation for model selection, and keep the test set for final evaluation.</p>
+</section>
+</main>
+
+<footer>Machine Learning Mathematics Lab | Python Learning Centre | 2026</footer>
+
+<script>
+function copyCode(id,button){
+let text=document.getElementById(id).innerText;
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(text).then(()=>{
+button.textContent="Copied!";
+setTimeout(()=>button.textContent="Copy Code",1500);
+}).catch(()=>fallbackCopy(text,button));
+}else{
+fallbackCopy(text,button);
+}
+}
+function fallbackCopy(text,button){
+let area=document.createElement("textarea");
+area.value=text;
+document.body.appendChild(area);
+area.select();
+try{
+document.execCommand("copy");
+button.textContent="Copied!";
+}catch(e){
+button.textContent="Select code manually";
+}
+area.remove();
+setTimeout(()=>button.textContent="Copy Code",1800);
+}
+function filterExamples(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".example").forEach(item=>{
+item.style.display=item.innerText.toLowerCase().includes(q)?"block":"none";
+});
+}
+</script>
+</body>
+</html>

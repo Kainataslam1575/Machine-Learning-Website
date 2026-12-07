@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End-to-End ML Project | Iris Classification</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#071225;color:#edf3ff;line-height:1.7}
+header{padding:35px 7%;background:#10213d;border-bottom:1px solid #294365}
+nav a{color:#9fc5ff;text-decoration:none;margin-right:13px;font-size:14px}
+h1{font-size:32px;margin-top:20px}
+header p{color:#b8c8df}
+main{max-width:1100px;margin:auto;padding:30px 20px}
+.panel{background:#10213d;border:1px solid #294365;border-radius:13px;padding:22px;margin-bottom:20px}
+h2{color:#69baff;margin-bottom:12px}
+h3{color:#9bcfff;margin:12px 0}
+button{padding:12px 19px;background:#2187ed;border:0;border-radius:7px;color:white;font-weight:bold;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#1265bd}
+select{padding:11px;background:#071225;color:white;border:1px solid #5276a5;border-radius:7px}
+input[type=range]{width:100%;margin:12px 0}
+.result{background:#0a304e;border:1px solid #3188c9;border-radius:9px;padding:17px;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:15px}
+.stat{background:#0b1930;border:1px solid #294365;border-radius:9px;padding:15px}
+.stat strong{display:block;font-size:25px;color:#72c2ff}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:10px;border-bottom:1px solid #294365;text-align:left}
+th{color:#8bcaff}
+.table-wrap{overflow-x:auto}
+pre{white-space:pre-wrap;overflow-x:auto;background:#06101e;padding:15px;border-radius:8px;color:#b8e2ff;margin-top:12px}
+.small{font-size:13px;color:#aebed3}
+.status{margin-top:10px;color:#a9d9ff}
+footer{text-align:center;padding:30px;color:#9fb0c8}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="algorithms.html">Algorithms</a>
+<a href="datasets.html">Datasets</a>
+<a href="python-lab.html">Python Lab</a>
+<a href="artifacts.html">Artifacts</a>
+<a href="assessment.html">Assessment</a>
+</nav>
+<h1>End-to-End Machine Learning Project</h1>
+<p>Real Dataset | Data Preprocessing | KNN Classification | Model Evaluation</p>
+</header>
+
+<main>
+
+<section class="panel">
+<h2>Project Overview: Iris Flower Classification</h2>
+<p><b>Real-world problem:</b> Can we predict the species of an iris flower using its physical measurements?</p>
+<p><b>Dataset:</b> Iris dataset, originally published by R. A. Fisher and available through the UCI Machine Learning Repository.</p>
+<p><b>Objective:</b> Build a K-Nearest Neighbors classifier that predicts one of three flower species using four numerical features.</p>
+<p><b>Features:</b> Sepal length, sepal width, petal length and petal width.</p>
+<p><b>Target:</b> Setosa, Versicolor or Virginica.</p>
+<p class="small">This page loads the complete 150-record Iris CSV from a public GitHub mirror of the dataset. An internet connection is required.</p>
+<p><a href="https://archive.ics.uci.edu/dataset/53/iris" target="_blank" rel="noopener" style="color:#73c4ff">View original UCI dataset ↗</a></p>
+</section>
+
+<section class="panel">
+<h2>Step 1: Load the Real Dataset</h2>
+<p>Click the button to retrieve the Iris dataset and inspect its records.</p>
+<button onclick="loadData()">Load Iris Dataset</button>
+<div id="status" class="status">Dataset has not been loaded yet.</div>
+<div class="grid">
+<div class="stat"><strong id="total">—</strong>Total records</div>
+<div class="stat"><strong id="features">—</strong>Input features</div>
+<div class="stat"><strong id="classes">—</strong>Target classes</div>
+</div>
+<div class="table-wrap" id="preview"></div>
+</section>
+
+<section class="panel">
+<h2>Step 2: Model Configuration</h2>
+<p>Choose the number of nearest neighbors (K).</p>
+<label for="k">K value: <strong id="kvalue">5</strong></label>
+<input type="range" id="k" min="1" max="15" value="5" oninput="document.getElementById('kvalue').textContent=this.value">
+<p class="small">The model uses standardized features and Euclidean distance.</p>
+<button onclick="trainModel()">Train and Evaluate KNN</button>
+<div id="modelStatus" class="status">Load the dataset first.</div>
+</section>
+
+<section class="panel">
+<h2>Step 3: Evaluation Results</h2>
+<div class="grid">
+<div class="stat"><strong id="accuracy">—</strong>Test accuracy</div>
+<div class="stat"><strong id="trainCount">—</strong>Training records</div>
+<div class="stat"><strong id="testCount">—</strong>Testing records</div>
+</div>
+<h3>Confusion Matrix</h3>
+<div class="table-wrap" id="matrix">Run the model to see the confusion matrix.</div>
+<div id="details" class="result">Evaluation details will appear here.</div>
+</section>
+
+<section class="panel">
+<h2>Step 4: Try Your Own Flower Measurements</h2>
+<p>Enter four measurements to predict a flower species using the trained model.</p>
+<label>Sepal length (cm)</label>
+<input id="sl" type="number" value="5.1" step="0.1" min="0" style="width:100%;padding:10px;margin:7px 0 13px">
+<label>Sepal width (cm)</label>
+<input id="sw" type="number" value="3.5" step="0.1" min="0" style="width:100%;padding:10px;margin:7px 0 13px">
+<label>Petal length (cm)</label>
+<input id="pl" type="number" value="1.4" step="0.1" min="0" style="width:100%;padding:10px;margin:7px 0 13px">
+<label>Petal width (cm)</label>
+<input id="pw" type="number" value="0.2" step="0.1" min="0" style="width:100%;padding:10px;margin:7px 0 13px">
+<button onclick="predictFlower()">Predict Species</button>
+<div id="prediction" class="result">Your prediction will appear here after training.</div>
+</section>
+
+<section class="panel">
+<h2>Step 5: Mathematical Foundation</h2>
+<p><b>Euclidean distance:</b></p>
+<p>d(x,y) = √[(x₁-y₁)² + (x₂-y₂)² + ... + (xₙ-yₙ)²]</p>
+<p><b>Feature standardization:</b></p>
+<p>z = (x - μ) / σ</p>
+<p>Here μ is the training-set mean and σ is the training-set standard deviation for a feature.</p>
+<p><b>KNN prediction:</b> Find the K nearest training observations and assign the class with the largest vote.</p>
+<p><b>Accuracy:</b> Correct predictions / Total test predictions × 100.</p>
+</section>
+
+<section class="panel">
+<h2>Step 6: Python Implementation</h2>
+<pre>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.20,
+    random_state=42, stratify=y
+)
+
+model = make_pipeline(
+    StandardScaler(),
+    KNeighborsClassifier(n_neighbors=5)
+)
+
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, predictions))
+print(classification_report(y_test, predictions))</pre>
+<p class="small">This is a reference Python implementation. Its random split differs from the deterministic browser demonstration above, so the two accuracy results may differ.</p>
+</section>
+
+<section class="panel">
+<h2>Step 7: Conclusion and Limitations</h2>
+<ul style="padding-left:22px">
+<li>KNN predicts classes based on similarity between observations.</li>
+<li>Feature scaling is important because distance calculations depend on feature magnitudes.</li>
+<li>The choice of K can change model performance.</li>
+<li>The Iris dataset is small and clean compared with many real-world datasets.</li>
+<li>Test accuracy on one split does not guarantee performance on new populations.</li>
+<li>Cross-validation can provide a more reliable estimate during model selection.</li>
+</ul>
+</section>
+
+</main>
+
+<footer>Machine Learning Mathematics Lab | End-to-End Project | 2026</footer>
+
+<script>
+let records=[];
+let trained=false;
+let means=[],stds=[],train=[],test=[],modelK=5;
+
+const source="https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv";
+const names=["setosa","versicolor","virginica"];
+
+async function loadData(){
+const status=document.getElementById("status");
+status.textContent="Loading dataset...";
+try{
+const response=await fetch(source);
+if(!response.ok)throw Error("Dataset source could not be reached.");
+const csv=await response.text();
+const lines=csv.trim().split(/\r?\n/);
+records=lines.slice(1).map(line=>{
+const parts=line.split(",");
+return {x:parts.slice(0,4).map(Number),y:names.indexOf(parts[4].trim())};
+}).filter(r=>r.x.length===4 && r.x.every(Number.isFinite) && r.y>=0);
+if(records.length!==150)throw Error("Unexpected dataset size. Please try again.");
+trained=false;
+document.getElementById("total").textContent=records.length;
+document.getElementById("features").textContent="4";
+document.getElementById("classes").textContent="3";
+let html="<table><tr><th>Sepal length</th><th>Sepal width</th><th>Petal length</th><th>Petal width</th><th>Species</th></tr>";
+records.slice(0,6).forEach(r=>{
+html+="<tr>"+r.x.map(v=>"<td>"+v+"</td>").join("")+"<td>"+names[r.y]+"</td></tr>";
+});
+html+="</table><p class='small'>Showing first 6 of 150 records.</p>";
+document.getElementById("preview").innerHTML=html;
+status.textContent="Successfully loaded 150 real Iris records.";
+document.getElementById("modelStatus").textContent="Dataset ready. Choose K and train the model.";
+}catch(error){
+status.textContent="Could not load dataset: "+error.message+" Check your internet connection and try again.";
+}
+}
+
+function distance(a,b){
+return Math.sqrt(a.reduce((sum,v,i)=>sum+(v-b[i])**2,0));
+}
+function transform(x){
+return x.map((v,i)=>(v-means[i])/(stds[i]||1));
+}
+function classify(x){
+const nearest=train.map(r=>({d:distance(x,r.x),y:r.y}))
+.sort((a,b)=>a.d-b.d).slice(0,modelK);
+let votes=[0,0,0];
+nearest.forEach(r=>votes[r.y]++);
+return votes.indexOf(Math.max(...votes));
+}
+function trainModel(){
+if(records.length===0){
+document.getElementById("modelStatus").textContent="Please load the dataset first.";
+return;
+}
+modelK=Number(document.getElementById("k").value);
+train=[];test=[];
+let classCounts=[0,0,0];
+records.forEach(r=>{
+let n=classCounts[r.y]++;
+if(n%5===0)test.push(r);
+else train.push(r);
+});
+means=[0,1,2,3].map(i=>train.reduce((s,r)=>s+r.x[i],0)/train.length);
+stds=[0,1,2,3].map(i=>Math.sqrt(train.reduce((s,r)=>s+(r.x[i]-means[i])**2,0)/train.length));
+train=train.map(r=>({x:transform(r.x),y:r.y}));
+test=test.map(r=>({x:transform(r.x),y:r.y}));
+let matrix=[[0,0,0],[0,0,0],[0,0,0]];
+let correct=0;
+test.forEach(r=>{
+let pred=classify(r.x);
+matrix[r.y][pred]++;
+if(pred===r.y)correct++;
+});
+let accuracy=100*correct/test.length;
+document.getElementById("accuracy").textContent=accuracy.toFixed(2)+"%";
+document.getElementById("trainCount").textContent=train.length;
+document.getElementById("testCount").textContent=test.length;
+let html="<table><tr><th>Actual \\ Predicted</th>"+names.map(n=>"<th>"+n+"</th>").join("")+"</tr>";
+matrix.forEach((row,i)=>{
+html+="<tr><th>"+names[i]+"</th>"+row.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+});
+html+="</table>";
+document.getElementById("matrix").innerHTML=html;
+document.getElementById("details").innerHTML="<b>Correct predictions:</b> "+correct+" out of "+test.length+"<br><b>Incorrect predictions:</b> "+(test.length-correct)+"<br><b>Evaluation:</b> Deterministic stratified holdout, with 120 training and 30 test observations.<br><b>K:</b> "+modelK;
+trained=true;
+document.getElementById("modelStatus").textContent="Model trained and evaluated successfully. You can now make predictions.";
+document.getElementById("prediction").textContent="Enter measurements and click Predict Species.";
+}
+function predictFlower(){
+if(!trained){
+document.getElementById("prediction").textContent="Please load the dataset and train the model first.";
+return;
+}
+let raw=["sl","sw","pl","pw"].map(id=>Number(document.getElementById(id).value));
+if(raw.some(v=>!Number.isFinite(v)||v<=0)){
+document.getElementById("prediction").textContent="Please enter four positive measurements.";
+return;
+}
+let result=classify(transform(raw));
+document.getElementById("prediction").innerHTML="<b>Predicted species: "+names[result]+"</b><br><span class='small'>Prediction produced by the trained browser-based KNN model.</span>";
+}
+</script>
+</body>
+</html>

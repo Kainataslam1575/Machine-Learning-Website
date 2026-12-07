@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Artifacts Gallery | ML Mathematics Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#071225;color:#edf3ff;line-height:1.7}
+header{padding:35px 7%;background:#10213d;border-bottom:1px solid #294365}
+nav a{color:#9fc5ff;text-decoration:none;margin-right:15px;font-size:14px}
+h1{font-size:34px;margin-top:20px}
+header p{color:#b8c8df}
+main{max-width:1150px;margin:auto;padding:30px 20px}
+.intro,.artifact{background:#10213d;border:1px solid #294365;border-radius:14px;padding:22px;margin-bottom:22px}
+h2{color:#69baff;margin-bottom:12px}
+h3{color:#9bcfff;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:20px}
+input,select{width:100%;padding:11px;margin:8px 0 15px;background:#071225;color:white;border:1px solid #5276a5;border-radius:7px}
+button{padding:11px 18px;background:#2187ed;border:0;border-radius:7px;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#1265bd}
+.result{padding:14px;background:#0a304e;border-radius:8px;margin-top:14px;min-height:45px}
+canvas{width:100%;height:220px;background:#071225;border-radius:8px;margin-top:12px}
+.small{font-size:13px;color:#aebed3}
+footer{text-align:center;padding:30px;color:#9fb0c8}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">Home</a>
+<a href="algorithms.html">Algorithms</a>
+<a href="visualizations.html">Visualizations</a>
+<a href="simulation-lab.html">Simulation Lab</a>
+<a href="comparison.html">Comparison</a>
+<a href="what-if.html">What-If Lab</a>
+</nav>
+<h1>Interactive Digital Artifacts Gallery</h1>
+<p>Explore mathematical models through practical interactive tools.</p>
+</header>
+
+<main>
+<section class="intro">
+<h2>From Mathematical Knowledge to Digital Artifacts</h2>
+<p>Digital artifacts transform mathematical and machine learning concepts into interactive experiments. Each tool below allows you to change inputs, perform calculations and understand model behavior.</p>
+<p class="small">These are educational browser-based demonstrations. They are not claims of trained or production-ready machine learning models.</p>
+</section>
+
+<div class="grid">
+
+<section class="artifact">
+<h3>Artifact 1: Linear Regression Predictor</h3>
+<p>Predict an output using the equation y = mx + c.</p>
+<label>Slope (m)</label>
+<input type="number" id="slope" value="2">
+<label>Intercept (c)</label>
+<input type="number" id="intercept" value="3">
+<label>Input (x)</label>
+<input type="number" id="xvalue" value="5">
+<button onclick="linear()">Calculate Prediction</button>
+<div class="result" id="linearResult">Your prediction will appear here.</div>
+</section>
+
+<section class="artifact">
+<h3>Artifact 2: KNN Distance Calculator</h3>
+<p>Calculate Euclidean distance between two points.</p>
+<label>Point A — X</label>
+<input type="number" id="ax" value="2">
+<label>Point A — Y</label>
+<input type="number" id="ay" value="3">
+<label>Point B — X</label>
+<input type="number" id="bx" value="5">
+<label>Point B — Y</label>
+<input type="number" id="by" value="7">
+<button onclick="distance()">Calculate Distance</button>
+<div class="result" id="distanceResult">Distance will appear here.</div>
+</section>
+
+<section class="artifact">
+<h3>Artifact 3: Naive Bayes Calculator</h3>
+<p>Calculate a simplified posterior probability using Bayes' theorem.</p>
+<label>Prior probability P(C)</label>
+<input type="number" id="prior" value="0.5" min="0" max="1" step="0.01">
+<label>Likelihood P(X|C)</label>
+<input type="number" id="like" value="0.8" min="0" max="1" step="0.01">
+<label>Evidence P(X)</label>
+<input type="number" id="evidence" value="0.6" min="0.0001" max="1" step="0.01">
+<button onclick="bayes()">Calculate Posterior</button>
+<div class="result" id="bayesResult">Posterior probability will appear here.</div>
+</section>
+
+<section class="artifact">
+<h3>Artifact 4: K-Means Cluster Assignment</h3>
+<p>Assign a data point to its nearest cluster center in 2D.</p>
+<label>Point X</label>
+<input type="number" id="px" value="3">
+<label>Point Y</label>
+<input type="number" id="py" value="4">
+<label>Center 1 (x,y)</label>
+<input type="text" id="center1" value="1,2">
+<label>Center 2 (x,y)</label>
+<input type="text" id="center2" value="7,8">
+<button onclick="cluster()">Find Nearest Center</button>
+<div class="result" id="clusterResult">Cluster result will appear here.</div>
+</section>
+
+<section class="artifact">
+<h3>Artifact 5: Classification Confusion Matrix</h3>
+<p>Enter the number of correct and incorrect predictions.</p>
+<label>True Positives (TP)</label>
+<input type="number" id="tp" value="40" min="0">
+<label>True Negatives (TN)</label>
+<input type="number" id="tn" value="35" min="0">
+<label>False Positives (FP)</label>
+<input type="number" id="fp" value="10" min="0">
+<label>False Negatives (FN)</label>
+<input type="number" id="fn" value="15" min="0">
+<button onclick="metrics()">Calculate Metrics</button>
+<div class="result" id="metricResult">Evaluation metrics will appear here.</div>
+</section>
+
+<section class="artifact">
+<h3>Artifact 6: Gradient Descent Simulator</h3>
+<p>Minimize f(w) = (w - 3)² using gradient descent.</p>
+<label>Starting value of w</label>
+<input type="number" id="weight" value="0" step="0.1">
+<label>Learning rate</label>
+<input type="number" id="rate" value="0.1" min="0.001" max="1" step="0.01">
+<label>Iterations</label>
+<input type="number" id="iterations" value="10" min="1" max="100">
+<button onclick="gradient()">Run Simulation</button>
+<div class="result" id="gradientResult">Optimization result will appear here.</div>
+</section>
+
+</div>
+</main>
+
+<footer>Machine Learning Mathematics Lab | Competition 2026</footer>
+
+<script>
+function num(id){return Number(document.getElementById(id).value)}
+function show(id,text){document.getElementById(id).textContent=text}
+
+function linear(){
+let m=num("slope"),c=num("intercept"),x=num("xvalue");
+show("linearResult","Predicted y = "+(m*x+c).toFixed(3));
+}
+function distance(){
+let dx=num("ax")-num("bx"),dy=num("ay")-num("by");
+show("distanceResult","Euclidean distance = "+Math.sqrt(dx*dx+dy*dy).toFixed(4));
+}
+function bayes(){
+let p=num("prior"),l=num("like"),e=num("evidence");
+if(p<0||p>1||l<0||l>1||e<=0||e>1){show("bayesResult","Enter valid probabilities between 0 and 1. Evidence must be greater than 0.");return}
+show("bayesResult","Posterior P(C|X) = "+((p*l)/e*100).toFixed(2)+"%");
+}
+function cluster(){
+let p=[num("px"),num("py")];
+function parse(id){
+let v=document.getElementById(id).value.split(",").map(Number);
+if(v.length!==2||!v.every(Number.isFinite))throw Error("Enter each center as x,y");
+return v;
+}
+try{
+let a=parse("center1"),b=parse("center2");
+let d1=Math.hypot(p[0]-a[0],p[1]-a[1]);
+let d2=Math.hypot(p[0]-b[0],p[1]-b[1]);
+show("clusterResult","Distance to Center 1: "+d1.toFixed(3)+" | Center 2: "+d2.toFixed(3)+". Assigned to Cluster "+(d1<=d2?"1":"2")+".");
+}catch(e){show("clusterResult",e.message)}
+}
+function metrics(){
+let tp=num("tp"),tn=num("tn"),fp=num("fp"),fn=num("fn");
+if([tp,tn,fp,fn].some(v=>v<0||!Number.isInteger(v))){show("metricResult","Enter non-negative whole numbers.");return}
+let total=tp+tn+fp+fn;
+if(total===0){show("metricResult","Enter at least one observation.");return}
+let accuracy=(tp+tn)/total*100;
+let precision=tp+fp?(tp/(tp+fp)*100):0;
+let recall=tp+fn?(tp/(tp+fn)*100):0;
+show("metricResult","Accuracy: "+accuracy.toFixed(2)+"% | Precision: "+precision.toFixed(2)+"% | Recall: "+recall.toFixed(2)+"%");
+}
+function gradient(){
+let w=num("weight"),lr=num("rate"),n=num("iterations");
+if(lr<=0||lr>1||n<1||n>100||!Number.isInteger(n)){show("gradientResult","Use learning rate between 0 and 1 and iterations from 1 to 100.");return}
+for(let i=0;i<n;i++){let derivative=2*(w-3);w=w-lr*derivative}
+show("gradientResult","Final w = "+w.toFixed(5)+" | Final loss = "+((w-3)**2).toFixed(7)+" | Target minimum: w = 3");
+}
+</script>
+</body>
+</html>

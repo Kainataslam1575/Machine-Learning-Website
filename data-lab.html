@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Data Lab | ML Competition</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071225;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:22px 7%;background:#0c1c35;border-bottom:1px solid #245276}
+nav a{color:#7de3ff;text-decoration:none;margin-right:20px;font-weight:bold}
+.hero{text-align:center;padding:45px 7%;background:linear-gradient(120deg,#12345b,#071225)}
+.hero h1{color:#7de3ff;font-size:36px}
+.container{padding:30px 7%}
+.panel{background:#102440;border:1px solid #245276;border-radius:12px;padding:22px;margin-bottom:22px}
+input{padding:12px;border-radius:7px;border:1px solid #54718d;background:#071225;color:white;width:130px}
+button{padding:12px 18px;border:0;border-radius:7px;background:#08b9dc;color:#061426;font-weight:bold;cursor:pointer;margin:5px}
+button:hover{background:#7de3ff}
+.stat{display:inline-block;background:#071225;padding:16px;margin:8px;border-radius:8px;min-width:130px}
+.stat strong{display:block;font-size:23px;color:#7de3ff;margin-top:7px}
+canvas{width:100%;height:300px;background:#071225;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+td,th{padding:11px;border-bottom:1px solid #34516e;text-align:center}
+footer{text-align:center;padding:25px;background:#0c1c35;color:#a9bdd5}
+@media(max-width:600px){nav a{display:inline-block;margin:8px}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>MATHEMATICS × MACHINE LEARNING</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="foundations.html">Foundations</a>
+<a href="algorithms.html">Algorithms</a>
+<a href="data-lab.html">Data Lab</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Interactive Data Lab</h1>
+<p>Explore datasets, calculate statistics and visualize data like a machine learning researcher.</p>
+</section>
+
+<section class="container">
+<div class="panel">
+<h2>Dataset Explorer</h2>
+<p>Add your own numerical data points and observe how the dataset changes.</p>
+
+<label>Enter a value:</label>
+<input type="number" id="dataInput" placeholder="e.g. 25">
+<button onclick="addPoint()">Add Data Point</button>
+<button onclick="resetData()">Reset Dataset</button>
+</div>
+
+<div class="panel">
+<h2>Dataset Statistics</h2>
+<div class="stat">Data Points<strong id="count">5</strong></div>
+<div class="stat">Mean<strong id="mean">30</strong></div>
+<div class="stat">Minimum<strong id="minimum">10</strong></div>
+<div class="stat">Maximum<strong id="maximum">50</strong></div>
+</div>
+
+<div class="panel">
+<h2>Interactive Data Visualization</h2>
+<canvas id="chart" width="900" height="300"></canvas>
+<p>Each point represents one numerical observation in your dataset.</p>
+</div>
+
+<div class="panel">
+<h2>Dataset Values</h2>
+<table>
+<thead><tr><th>Observation</th><th>Value</th><th>Action</th></tr></thead>
+<tbody id="dataTable"></tbody>
+</table>
+</div>
+
+<div class="panel">
+<h2>Mathematical Concept: Arithmetic Mean</h2>
+<p>The mean represents the average value of all observations.</p>
+<p><strong>Formula:</strong> Mean = Sum of all values / Number of values</p>
+<p id="calculation">Mean = 150 / 5 = 30</p>
+</div>
+</section>
+
+<footer>
+<p>Machine Learning Website Competition 2026</p>
+<p>From Mathematical Knowledge to Interactive Digital Artifacts</p>
+</footer>
+
+<script>
+let data = [10,20,30,40,50];
+
+function addPoint(){
+    const input = document.getElementById("dataInput");
+    const value = Number(input.value);
+
+    if(input.value === "" || !Number.isFinite(value)){
+        alert("Please enter a valid number.");
+        return;
+    }
+
+    data.push(value);
+    input.value = "";
+    updateLab();
+}
+
+function removePoint(index){
+    data.splice(index,1);
+    updateLab();
+}
+
+function resetData(){
+    data = [10,20,30,40,50];
+    updateLab();
+}
+
+function updateLab(){
+    const count = data.length;
+    const sum = data.reduce((a,b)=>a+b,0);
+    const mean = count ? sum/count : 0;
+    const min = count ? Math.min(...data) : 0;
+    const max = count ? Math.max(...data) : 0;
+
+    document.getElementById("count").textContent = count;
+    document.getElementById("mean").textContent = mean.toFixed(2);
+    document.getElementById("minimum").textContent = min;
+    document.getElementById("maximum").textContent = max;
+
+    document.getElementById("calculation").textContent =
+        count ? `Mean = ${sum} / ${count} = ${mean.toFixed(2)}` :
+        "No data available. Add observations to calculate the mean.";
+
+    document.getElementById("dataTable").innerHTML =
+        data.map((value,index)=>`
+        <tr>
+        <td>${index+1}</td>
+        <td>${value}</td>
+        <td><button onclick="removePoint(${index})">Remove</button></td>
+        </tr>`).join("");
+
+    drawChart();
+}
+
+function drawChart(){
+    const canvas = document.getElementById("chart");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle = "#34516e";
+    ctx.lineWidth = 1;
+
+    for(let i=0;i<6;i++){
+        let y=25+i*48;
+        ctx.beginPath();
+        ctx.moveTo(45,y);
+        ctx.lineTo(w-20,y);
+        ctx.stroke();
+    }
+
+    if(data.length===0){
+        ctx.fillStyle="#7de3ff";
+        ctx.font="20px Arial";
+        ctx.fillText("Add data points to see the graph",220,150);
+        return;
+    }
+
+    const min = Math.min(0,...data);
+    const max = Math.max(1,...data);
+    const range = max-min || 1;
+
+    data.forEach((value,index)=>{
+        const x = data.length===1 ? w/2 : 55+index*(w-100)/(data.length-1);
+        const y = h-35-((value-min)/range)*(h-75);
+
+        ctx.fillStyle="#08b9dc";
+        ctx.beginPath();
+        ctx.arc(x,y,7,0,Math.PI*2);
+        ctx.fill();
+
+        ctx.fillStyle="#ffffff";
+        ctx.font="13px Arial";
+        ctx.fillText(value,x-10,y-13);
+    });
+}
+
+updateLab();
+</script>
+
+</body>
+</html>

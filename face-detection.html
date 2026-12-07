@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Face Detection Pipeline | ML Digital Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071225;color:#f4f7ff;line-height:1.7}
+header{padding:35px 8%;background:#102442}
+h1{color:#65d8ff}
+main{max-width:1050px;margin:30px auto;padding:20px}
+.card{background:#102442;padding:22px;border-radius:14px;margin:18px 0;border:1px solid #24466b}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.step{background:#183456;padding:18px;border-radius:10px}
+.number{font-size:28px;color:#65d8ff;font-weight:bold}
+button{background:#16a6d8;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;margin:8px 5px 8px 0}
+button:hover{background:#087da8}
+input{margin:12px 0;color:white}
+#preview{max-width:100%;max-height:350px;display:none;border-radius:10px}
+#result{color:#80e8b1;font-weight:bold}
+small{color:#b8c9df}
+a{color:#65d8ff}
+</style>
+</head>
+<body>
+<header>
+<h1>Integrated Face Detection Pipeline</h1>
+<p>From image acquisition to face detection: a computer vision learning artifact.</p>
+</header>
+
+<main>
+<div class="card">
+<h2>1. What is Face Detection?</h2>
+<p>Face detection is a computer vision task that identifies the location of human faces in an image. It is used in photography, attendance systems, security applications and human-computer interaction.</p>
+</div>
+
+<div class="card">
+<h2>2. Mathematical Foundations</h2>
+<p>An image is represented as a matrix of pixel values:</p>
+<p><b>I(x,y)</b> represents the intensity or color value at pixel position (x,y).</p>
+<p>A face detector analyzes image features and predicts bounding boxes:</p>
+<p><b>B = (x, y, width, height)</b></p>
+<p>Modern detectors use machine learning models to estimate whether a region contains a face.</p>
+</div>
+
+<div class="card">
+<h2>3. Integrated Pipeline</h2>
+<div class="steps">
+<div class="step"><div class="number">01</div><h3>Image Acquisition</h3><p>Capture or upload an image.</p></div>
+<div class="step"><div class="number">02</div><h3>Preprocessing</h3><p>Resize and prepare the image.</p></div>
+<div class="step"><div class="number">03</div><h3>Feature Extraction</h3><p>Extract visual patterns and features.</p></div>
+<div class="step"><div class="number">04</div><h3>Model Prediction</h3><p>Estimate face locations using a trained detector.</p></div>
+<div class="step"><div class="number">05</div><h3>Output</h3><p>Display detected face bounding boxes.</p></div>
+</div>
+</div>
+
+<div class="card">
+<h2>4. Try the Image Input Artifact</h2>
+<p>Upload an image to explore the image-acquisition stage of a face detection pipeline.</p>
+<input type="file" id="imageInput" accept="image/*">
+<br>
+<img id="preview" alt="Uploaded image preview">
+<p id="result">Waiting for an image...</p>
+<small>This educational demonstration previews an image only. It does not run a trained face-detection model or claim to detect faces.</small>
+</div>
+
+<div class="card">
+<h2>5. Applications</h2>
+<ul>
+<li>Face detection in digital cameras</li>
+<li>Photo organization</li>
+<li>Attendance system prototypes</li>
+<li>Human-computer interaction</li>
+<li>Image and video analysis</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>6. Limitations and Ethical Considerations</h2>
+<ul>
+<li>Lighting and image quality can affect detection accuracy.</li>
+<li>Performance may vary across different environments and populations.</li>
+<li>Face detection is not the same as identifying a person's identity.</li>
+<li>Images should be collected and processed with appropriate consent and privacy safeguards.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>7. Further Learning</h2>
+<p>Explore the <a href="https://docs.opencv.org/4.x/d2/d99/tutorial_js_face_detection.html">OpenCV face detection documentation</a>.</p>
+<p>Explore the <a href="https://developers.google.com/mediapipe/solutions/vision/face_detector">MediaPipe Face Detector</a>.</p>
+</div>
+
+<p><a href="index.html">← Back to Home</a></p>
+</main>
+
+<script>
+const input=document.getElementById("imageInput");
+const preview=document.getElementById("preview");
+const result=document.getElementById("result");
+
+input.addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){
+  result.textContent="Please select a valid image.";
+  return;
+ }
+ const reader=new FileReader();
+ reader.onload=function(e){
+  preview.src=e.target.result;
+  preview.style.display="block";
+  result.textContent="Image loaded successfully. Image acquisition stage completed.";
+ };
+ reader.readAsDataURL(file);
+});
+</script>
+</body>
+</html>

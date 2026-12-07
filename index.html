@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML Universe | Interactive Learning</title>
+  <meta name="description" content="Explore Machine Learning through mathematics, interactive visualizations and digital artifacts.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #071225;
+      color: #f4f7ff;
+      line-height: 1.6;
+    }
+    header {
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #263653;
+    }
+    .logo { font-size: 25px; font-weight: bold; color: #54d6ff; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: #dce8ff; text-decoration: none; font-size: 14px; }
+    nav a:hover { color: #54d6ff; }
+    .hero {
+      min-height: 570px;
+      padding: 100px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: radial-gradient(circle at 80% 30%, #123d67, transparent 40%);
+    }
+    .tag { color: #54d6ff; letter-spacing: 3px; font-size: 13px; }
+    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.1; margin: 22px 0; }
+    h1 span { color: #54d6ff; }
+    .hero p { max-width: 650px; color: #b8c8e3; font-size: 18px; }
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 25px;
+      background: #18bce9;
+      color: #061225;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+      width: fit-content;
+    }
+    section { padding: 75px 8%; }
+    .section-title { font-size: 34px; margin-bottom: 12px; }
+    .intro { color: #aebed8; margin-bottom: 35px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      padding: 25px;
+      background: #101f38;
+      border: 1px solid #263c5c;
+      border-radius: 12px;
+      transition: .25s;
+    }
+    .card:hover { transform: translateY(-5px); border-color: #54d6ff; }
+    .card h3 { color: #54d6ff; margin-bottom: 10px; }
+    .card p { color: #b8c8e3; font-size: 14px; }
+    .number { font-size: 28px; margin-bottom: 12px; }
+    .highlight { background: #0c1b32; }
+    footer {
+      padding: 30px;
+      text-align: center;
+      color: #9eb0ca;
+      border-top: 1px solid #263653;
+    }
+    @media(max-width: 700px) {
+      header { align-items: flex-start; flex-direction: column; gap: 15px; }
+      nav { gap: 12px; }
+      .hero { min-height: 480px; padding-top: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ML UNIVERSE</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#foundations">Foundations</a>
+    <a href="#algorithms">Algorithms</a>
+    <a href="#artifacts">Artifacts</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="tag">MACHINE LEARNING • MATHEMATICS • INNOVATION</div>
+    <h1>Discover the<br><span>Mathematics</span><br>Behind AI.</h1>
+    <p>
+      An interactive learning universe where mathematical concepts
+      become visual experiences, computational experiments and
+      intelligent digital artifacts.
+    </p>
+    <a class="btn" href="#foundations">Explore Learning Universe →</a>
+  </section>
+
+  <section id="foundations">
+    <h2 class="section-title">Machine Learning Foundations</h2>
+    <p class="intro">Build your understanding from mathematical principles to practical machine learning.</p>
+    <div class="grid">
+      <article class="card"><div class="number">01</div><h3>Introduction to ML</h3><p>Understand machine learning, its types, applications and workflow.</p></article>
+      <article class="card"><div class="number">02</div><h3>Mathematical Foundations</h3><p>Explore linear algebra, calculus, probability and statistics.</p></article>
+      <article class="card"><div class="number">03</div><h3>Data Preparation</h3><p>Learn data acquisition, cleaning, preprocessing and feature engineering.</p></article>
+      <article class="card"><div class="number">04</div><h3>Model Training</h3><p>Understand training, testing, validation and model evaluation.</p></article>
+    </div>
+  </section>
+
+  <section class="highlight" id="algorithms">
+    <h2 class="section-title">Explore ML Algorithms</h2>
+    <p class="intro">Discover how different algorithms learn from data.</p>
+    <div class="grid">
+      <article class="card"><h3>Supervised Learning</h3><p>kNN, Naive Bayes, Linear Regression, Logistic Regression, SVM, Decision Trees and Random Forests.</p></article>
+      <article class="card"><h3>Unsupervised Learning</h3><p>PCA, MDS, Isomap, LLE and K-Means clustering.</p></article>
+      <article class="card"><h3>Face Detection</h3><p>Explore an integrated machine learning face detection pipeline.</p></article>
+    </div>
+  </section>
+
+  <section id="artifacts">
+    <h2 class="section-title">Interactive Digital Artifacts</h2>
+    <p class="intro">Move beyond theory. Experiment, calculate, visualize and discover.</p>
+    <div class="grid">
+      <article class="card"><h3>2D Visualization Lab</h3><p>Explore mathematical relationships through interactive graphs.</p></article>
+      <article class="card"><h3>3D Visualization Lab</h3><p>Understand complex data through three-dimensional views.</p></article>
+      <article class="card"><h3>Animation Lab</h3><p>Watch machine learning algorithms work step by step.</p></article>
+      <article class="card"><h3>Simulation Lab</h3><p>Experiment with model behavior and computational results.</p></article>
+      <article class="card"><h3>What-if Playground</h3><p>Change input values and observe how model outputs respond.</p></article>
+      <article class="card"><h3>Model Comparison</h3><p>Compare algorithms using common datasets and evaluation metrics.</p></article>
+    </div>
+  </section>
+
+  <section class="highlight" id="about">
+    <h2 class="section-title">From Mathematics to Intelligent Solutions</h2>
+    <p class="intro">
+      This educational platform connects mathematical knowledge,
+      machine learning algorithms and practical digital applications.
+      Its goal is to make complex ideas understandable through
+      interactive learning and experimentation.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>ML UNIVERSE | Interactive Machine Learning Learning Platform</p>
+  <p>Mathematics • Artificial Intelligence • Digital Innovation</p>
+</footer>
+
+</body>
+</html>

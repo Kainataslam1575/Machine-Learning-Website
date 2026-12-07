@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulation Lab | Machine Learning</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071225;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:22px 7%;background:#0c1c35;border-bottom:1px solid #245276}
+nav a{color:#7de3ff;text-decoration:none;margin-right:14px;font-weight:bold}
+.hero{text-align:center;padding:45px 7%;background:linear-gradient(120deg,#12345b,#071225)}
+.hero h1{color:#7de3ff;font-size:36px}
+.container{padding:30px 7%}
+.panel{background:#102440;border:1px solid #245276;border-radius:12px;padding:22px;margin-bottom:22px}
+input{padding:10px;width:100px;background:#071225;color:white;border:1px solid #54718d;border-radius:6px}
+button{padding:11px 17px;border:0;border-radius:7px;background:#08b9dc;color:#061426;font-weight:bold;cursor:pointer;margin:8px 4px}
+.result{color:#7de3ff;font-weight:bold;font-size:18px;margin-top:15px}
+canvas{width:100%;height:260px;background:#071225;border-radius:8px}
+footer{text-align:center;padding:25px;background:#0c1c35;color:#a9bdd5}
+</style>
+</head>
+<body>
+
+<header>
+<h2>MATHEMATICS × MACHINE LEARNING</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="foundations.html">Foundations</a>
+<a href="algorithms.html">Algorithms</a>
+<a href="data-lab.html">Data Lab</a>
+<a href="visualizations.html">Visualizations</a>
+<a href="animation-lab.html">Animation Lab</a>
+<a href="simulation-lab.html">Simulation Lab</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Machine Learning Simulation Lab</h1>
+<p>Experiment with mathematical models and discover how algorithms calculate their predictions.</p>
+</section>
+
+<section class="container">
+
+<div class="panel">
+<h2>1. Linear Regression Simulator</h2>
+<p>Model: y = mx + c</p>
+<label>Slope (m): <input id="slope" type="number" value="2" step="0.5"></label>
+<label>Intercept (c): <input id="intercept" type="number" value="3" step="0.5"></label>
+<label>Input (x): <input id="xvalue" type="number" value="5"></label>
+<button onclick="regression()">Calculate Prediction</button>
+<div class="result" id="regResult">Prediction: 13</div>
+</div>
+
+<div class="panel">
+<h2>2. Gradient Descent Simulator</h2>
+<p>Minimize the function: f(w) = (w - 3)²</p>
+<label>Learning Rate: <input id="rate" type="number" value="0.1" step="0.01"></label>
+<label>Initial w: <input id="initial" type="number" value="10"></label>
+<button onclick="gradient()">Run 10 Iterations</button>
+<div class="result" id="gradientResult">Waiting for simulation...</div>
+<canvas id="gradientChart" width="900" height="260"></canvas>
+</div>
+
+<div class="panel">
+<h2>3. Naive Bayes Probability Simulator</h2>
+<p>Calculate posterior probability using Bayes' theorem.</p>
+<label>Prior P(A): <input id="prior" type="number" value="0.4" min="0" max="1" step="0.05"></label>
+<label>Likelihood P(B|A): <input id="likelihood" type="number" value="0.8" min="0" max="1" step="0.05"></label>
+<label>P(B): <input id="evidence" type="number" value="0.5" min="0.0001" max="1" step="0.05"></label>
+<button onclick="bayes()">Calculate Posterior</button>
+<div class="result" id="bayesResult">Posterior: 0.64 (64%)</div>
+</div>
+
+<div class="panel">
+<h2>4. KNN Distance Calculator</h2>
+<p>Calculate Euclidean distance between two observations.</p>
+<label>Point A — x₁: <input id="ax" type="number" value="2"></label>
+<label>y₁: <input id="ay" type="number" value="3"></label><br><br>
+<label>Point B — x₂: <input id="bx" type="number" value="5"></label>
+<label>y₂: <input id="by" type="number" value="7"></label>
+<button onclick="knn()">Calculate Distance</button>
+<div class="result" id="knnResult">Distance: 5</div>
+</div>
+
+<div class="panel">
+<h2>5. K-Means Clustering Simulator</h2>
+<p>Explore how data points are assigned to their nearest cluster center.</p>
+<label>Cluster center 1: <input id="center1" type="number" value="10"></label>
+<label>Cluster center 2: <input id="center2" type="number" value="40"></label>
+<label>Data point: <input id="point" type="number" value="25"></label>
+<button onclick="kmeans()">Assign Cluster</button>
+<div class="result" id="kmeansResult">Waiting for simulation...</div>
+</div>
+
+</section>
+
+<footer>
+<p>Machine Learning Website Competition 2026</p>
+<p>From Mathematical Knowledge to Interactive Digital Artifacts</p>
+</footer>
+
+<script>
+function number(id){
+return Number(document.getElementById(id).value);
+}
+
+function regression(){
+let m=number("slope"),c=number("intercept"),x=number("xvalue");
+document.getElementById("regResult").textContent=
+"Prediction: y = "+(m*x+c).toFixed(2);
+}
+
+function gradient(){
+let rate=number("rate"),w=number("initial");
+if(!Number.isFinite(rate)||rate<=0||rate>1||!Number.isFinite(w)){
+document.getElementById("gradientResult").textContent="Enter a valid learning rate and initial value.";
+return;
+}
+let values=[];
+for(let i=0;i<=10;i++){
+values.push(w);
+w=w-rate*2*(w-3);
+}
+document.getElementById("gradientResult").textContent=
+"Final w: "+w.toFixed(4)+" | Final loss: "+Math.pow(w-3,2).toFixed(6);
+let canvas=document.getElementById("gradientChart");
+let ctx=canvas.getContext("2d");
+ctx.clearRect(0,0,900,260);
+ctx.strokeStyle="#34516e";
+ctx.beginPath();ctx.moveTo(40,220);ctx.lineTo(870,220);ctx.stroke();
+ctx.strokeStyle="#08b9dc";ctx.lineWidth=3;ctx.beginPath();
+values.forEach((v,i)=>{
+let x=50+i*78;
+let y=30+Math.min(190,Math.pow(v-3,2)*3);
+if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+});
+ctx.stroke();
+values.forEach((v,i)=>{
+ctx.fillStyle="#ffb547";
+ctx.beginPath();ctx.arc(50+i*78,30+Math.min(190,Math.pow(v-3,2)*3),5,0,7);ctx.fill();
+});
+}
+
+function bayes(){
+let p=number("prior"),l=number("likelihood"),e=number("evidence");
+if([p,l,e].some(v=>!Number.isFinite(v)||v<0||v>1)||e===0){
+document.getElementById("bayesResult").textContent="Enter probabilities between 0 and 1; P(B) must be greater than 0.";
+return;
+}
+let posterior=(p*l)/e;
+document.getElementById("bayesResult").textContent=
+"Posterior P(A|B): "+posterior.toFixed(4)+" ("+(posterior*100).toFixed(2)+"%)";
+}
+
+function knn(){
+let ax=number("ax"),ay=number("ay"),bx=number("bx"),by=number("by");
+let d=Math.sqrt((ax-bx)**2+(ay-by)**2);
+document.getElementById("knnResult").textContent="Euclidean Distance: "+d.toFixed(4);
+}
+
+function kmeans(){
+let c1=number("center1"),c2=number("center2"),p=number("point");
+let d1=Math.abs(p-c1),d2=Math.abs(p-c2);
+document.getElementById("kmeansResult").textContent=
+d1===d2?"Point is equally distant from both centers.":
+"Point belongs to Cluster "+(d1<d2?"1":"2")+
+" | Distance from center: "+Math.min(d1,d2);
+}
+
+regression();
+bayes();
+knn();
+</script>
+</body>
+</html>

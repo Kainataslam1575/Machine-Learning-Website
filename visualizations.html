@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visualization Gallery | ML Competition</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071225;color:#f4f7ff;font-family:Arial,sans-serif}
+header{padding:22px 7%;background:#0c1c35;border-bottom:1px solid #245276}
+nav a{color:#7de3ff;text-decoration:none;margin-right:18px;font-weight:bold}
+.hero{text-align:center;padding:45px 7%;background:linear-gradient(120deg,#12345b,#071225)}
+.hero h1{font-size:36px;color:#7de3ff}
+.container{padding:30px 7%}
+.panel{background:#102440;border:1px solid #245276;border-radius:12px;padding:22px;margin-bottom:24px}
+canvas{width:100%;height:320px;background:#071225;border-radius:8px}
+button{padding:11px 17px;border:0;border-radius:7px;background:#08b9dc;color:#061426;font-weight:bold;cursor:pointer;margin:5px}
+input{width:160px}
+p{line-height:1.7;color:#d3deed}
+footer{text-align:center;padding:25px;background:#0c1c35;color:#a9bdd5}
+</style>
+</head>
+<body>
+
+<header>
+<h2>MATHEMATICS × MACHINE LEARNING</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="foundations.html">Foundations</a>
+<a href="algorithms.html">Algorithms</a>
+<a href="data-lab.html">Data Lab</a>
+<a href="visualizations.html">Visualizations</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Interactive Visualization Gallery</h1>
+<p>Explore mathematical patterns and understand how machine learning algorithms learn from data.</p>
+</section>
+
+<section class="container">
+
+<div class="panel">
+<h2>1. Linear Regression — 2D Visualization</h2>
+<p>Change the slope and observe how the regression line changes.</p>
+<label>Slope: <span id="slopeValue">2</span></label><br>
+<input type="range" id="slope" min="-3" max="3" step="0.1" value="2">
+<canvas id="regression" width="900" height="320"></canvas>
+<p>Mathematical model: y = mx + c</p>
+</div>
+
+<div class="panel">
+<h2>2. KNN Classification — 2D Visualization</h2>
+<p>Observe two classes of data points and a new test point.</p>
+<label>Number of Neighbors (K): <span id="kValue">3</span></label><br>
+<input type="range" id="k" min="1" max="7" step="2" value="3">
+<canvas id="knn" width="900" height="320"></canvas>
+<p>Nearest neighbors determine the predicted class of a new observation.</p>
+</div>
+
+<div class="panel">
+<h2>3. K-Means Clustering</h2>
+<p>Generate data and explore how observations are assigned to clusters.</p>
+<button onclick="generateClusters()">Generate New Clusters</button>
+<canvas id="clusters" width="900" height="320"></canvas>
+<p>Objective: Minimize the within-cluster sum of squared distances.</p>
+</div>
+
+<div class="panel">
+<h2>4. 3D Mathematical Surface</h2>
+<p>Explore a 3D surface defined by the function z = sin(x) × cos(y).</p>
+<label>Rotation: <span id="rotationValue">30</span>°</label><br>
+<input type="range" id="rotation" min="0" max="360" value="30">
+<canvas id="surface" width="900" height="360"></canvas>
+<p>Move the rotation slider to change the viewing angle of the surface.</p>
+</div>
+
+</section>
+
+<footer>
+<p>Machine Learning Website Competition 2026</p>
+<p>From Mathematical Knowledge to Interactive Digital Artifacts</p>
+</footer>
+
+<script>
+function setupCanvas(id){
+ const c=document.getElementById(id);
+ return {c,ctx:c.getContext("2d"),w:c.width,h:c.height};
+}
+
+function drawRegression(){
+ const {ctx,w,h}=setupCanvas("regression");
+ const m=Number(document.getElementById("slope").value);
+ document.getElementById("slopeValue").textContent=m.toFixed(1);
+ ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle="#34516e";
+ for(let x=50;x<w;x+=80){ctx.beginPath();ctx.moveTo(x,10);ctx.lineTo(x,h-20);ctx.stroke();}
+ for(let y=30;y<h;y+=60){ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(w-20,y);ctx.stroke();}
+ const points=[[1,2],[2,3],[3,5],[4,7],[5,8],[6,10]];
+ points.forEach(([x,y])=>{
+  ctx.fillStyle="#08b9dc";ctx.beginPath();
+  ctx.arc(50+x*100,h-30-y*22,6,0,Math.PI*2);ctx.fill();
+ });
+ ctx.strokeStyle="#ffb547";ctx.lineWidth=3;ctx.beginPath();
+ for(let x=0;x<=7;x++){
+  const px=50+x*100,py=h-30-(m*x+1)*22;
+  if(x===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+ }
+ ctx.stroke();
+}
+document.getElementById("slope").addEventListener("input",drawRegression);
+
+const pointsKNN=[
+ [120,90,0],[180,130,0],[220,70,0],[300,110,0],
+ [600,220,1],[680,180,1],[730,250,1],[550,270,1]
+];
+const testPoint=[420,160];
+
+function drawKNN(){
+ const {ctx,w,h}=setupCanvas("knn");
+ const k=Number(document.getElementById("k").value);
+ document.getElementById("kValue").textContent=k;
+ ctx.clearRect(0,0,w,h);
+ const sorted=pointsKNN.map(p=>({...{x:p[0],y:p[1],cls:p[2]},
+ d:Math.hypot(p[0]-testPoint[0],p[1]-testPoint[1])}))
+ .sort((a,b)=>a.d-b.d);
+ let votes=sorted.slice(0,k).reduce((s,p)=>s+p.cls,0);
+ pointsKNN.forEach(p=>{
+  ctx.fillStyle=p[2]?"#ffb547":"#08b9dc";
+  ctx.beginPath();ctx.arc(p[0],p[1],9,0,Math.PI*2);ctx.fill();
+ });
+ sorted.slice(0,k).forEach(p=>{
+  ctx.strokeStyle="#ffffff";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(p.x,p.y,15,0,Math.PI*2);ctx.stroke();
+ });
+ ctx.fillStyle="#ffffff";ctx.beginPath();
+ ctx.arc(testPoint[0],testPoint[1],12,0,Math.PI*2);ctx.fill();
+ ctx.fillText("Test point",testPoint[0]+15,testPoint[1]-12);
+ ctx.fillText("Prediction: Class "+(votes>k/2?1:0),20,25);
+}
+document.getElementById("k").addEventListener("input",drawKNN);
+
+let clusterPoints=[];
+function generateClusters(){
+ const {ctx,w,h}=setupCanvas("clusters");
+ clusterPoints=[];
+ const centers=[[220,130],[650,200],[430,90]];
+ centers.forEach((center)=>{
+  for(let i=0;i<25;i++){
+   clusterPoints.push([
+    center[0]+(Math.random()-.5)*150,
+    center[1]+(Math.random()-.5)*100
+   ]);
+  }
+ });
+ ctx.clearRect(0,0,w,h);
+ const colors=["#08b9dc","#ffb547","#a78bfa"];
+ clusterPoints.forEach((p,i)=>{
+  ctx.fillStyle=colors[Math.floor(i/25)];
+  ctx.beginPath();ctx.arc(p[0],p[1],6,0,Math.PI*2);ctx.fill();
+ });
+}
+function drawSurface(){
+ const {ctx,w,h}=setupCanvas("surface");
+ const angle=Number(document.getElementById("rotation").value)*Math.PI/180;
+ document.getElementById("rotationValue").textContent=document.getElementById("rotation").value;
+ ctx.clearRect(0,0,w,h);
+ for(let x=-3;x<=3;x+=.25){
+  for(let y=-3;y<=3;y+=.25){
+   const z=Math.sin(x)*Math.cos(y);
+   const px=w/2+(x*Math.cos(angle)-y*Math.sin(angle))*55;
+   const py=h/2+(x*Math.sin(angle)+y*Math.cos(angle))*25-z*55;
+   ctx.fillStyle=z>0?"#08b9dc":"#ffb547";
+   ctx.fillRect(px,py,4,4);
+  }
+ }
+}
+document.getElementById("rotation").addEventListener("input",drawSurface);
+
+drawRegression();
+drawKNN();
+generateClusters();
+drawSurface();
+</script>
+</body>
+</html>

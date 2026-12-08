@@ -347,6 +347,73 @@ footer strong{color:var(--cyan)}
   .stat strong{font-size:26px}
   .card{min-height:unset}
 }
+  
+/* FINAL HEADER LAYOUT FIX */
+header {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.header-top {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 110px;
+    padding: 20px 7% !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-direction: row !important;
+    background: #050b18;
+}
+
+.header-top .logo {
+    display: block !important;
+    width: auto !important;
+    font-size: 29px !important;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.header-label {
+    text-align: right;
+    max-width: 350px;
+}
+
+header > .main-navigation {
+    display: flex !important;
+    width: 100% !important;
+    position: relative !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    padding: 15px 12px !important;
+    background: #0b1930 !important;
+    border-top: 1px solid #24466b;
+}
+
+.main-navigation .nav-row {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+}
+
+@media(max-width:600px) {
+    .header-top {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .header-label {
+        text-align: center;
+    }
+}
+
 </style>
 </head>
 

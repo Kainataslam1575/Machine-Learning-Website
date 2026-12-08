@@ -165,5 +165,263 @@ document.getElementById("result").innerHTML=
 "<h3>Comparison Result</h3><p>"+suggestion+"</p><br><b>Algorithms to consider:</b><ul>"+choices.map(x=>"<li>"+x+"</li>").join("")+"</ul><br><p class='small'>This is a starting recommendation based on your selections, not a measured performance result.</p>";
 }
 </script>
+  
+<section id="live-model-comparison" style="padding:30px 3%;color:#f4f7ff">
+  <h1>Live Machine Learning Model Comparison</h1>
+  <p>Train three regression models on the same synthetic dataset and compare their test performance.</p>
+
+  <div class="compare-box">
+    <h2>Dataset Settings</h2>
+    <label>Dataset pattern</label>
+    <select id="cmpPattern">
+      <option value="linear">Linear pattern</option>
+      <option value="nonlinear" selected>Nonlinear pattern</option>
+      <option value="quadratic">Quadratic pattern</option>
+    </select>
+    <label>Number of observations: <strong id="cmpNLabel">60</strong></label>
+    <input id="cmpN" type="range" min="30" max="120" step="10" value="60">
+    <button id="runComparison" type="button">Train & Compare Models</button>
+    <p id="cmpStatus">Choose settings and run the comparison.</p>
+  </div>
+
+  <div class="compare-box">
+    <h2>Test Performance</h2>
+    <div style="overflow-x:auto">
+      <table id="cmpTable">
+        <thead>
+          <tr><th>Model</th><th>MAE</th><th>RMSE</th><th>R²</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="cmpWinner"></p>
+  </div>
+
+  <div class="compare-box">
+    <h2>Actual vs Predicted Values</h2>
+    <canvas id="cmpChart" width="850" height="360"></canvas>
+    <p style="font-size:13px">Each point represents a test observation. Closer predictions to actual values indicate better performance.</p>
+  </div>
+
+  <div class="compare-box">
+    <h2>How the models work</h2>
+    <ul>
+      <li><strong>Linear Regression:</strong> Fits a straight line using least squares.</li>
+      <li><strong>KNN Regression:</strong> Predicts using the average target of the 5 nearest training observations.</li>
+      <li><strong>Decision Tree:</strong> Uses one optimized split to create two prediction regions.</li>
+    </ul>
+    <p>All models use the same generated dataset and the same training/test split. This is an educational JavaScript implementation, not a scikit-learn benchmark.</p>
+  </div>
+</section>
+
+<style>
+#live-model-comparison .compare-box{
+  background:#101f35;
+  border:1px solid #315070;
+  border-radius:14px;
+  padding:20px;
+  margin:22px 0;
+}
+#live-model-comparison h2{color:#64d8f5}
+#live-model-comparison label{display:block;margin-top:14px}
+#live-model-comparison select,
+#live-model-comparison button{
+  padding:11px;
+  border-radius:7px;
+  margin:8px 0;
+}
+#live-model-comparison select{width:100%;max-width:400px}
+#live-model-comparison input{display:block;width:100%;max-width:500px}
+#live-model-comparison button{
+  background:#087fae;color:white;border:0;cursor:pointer;
+}
+#live-model-comparison table{
+  width:100%;border-collapse:collapse;min-width:500px;
+}
+#live-model-comparison th,
+#live-model-comparison td{
+  border:1px solid #52647b;padding:12px;text-align:center;
+}
+#live-model-comparison canvas{
+  background:white;width:100%;height:auto;border-radius:8px;
+}
+</style>
+
+<script>
+(function(){
+  const root=document.getElementById("live-model-comparison");
+  if(!root || root.dataset.ready==="yes")return;
+  root.dataset.ready="yes";
+
+  const $=id=>document.getElementById(id);
+  const nInput=$("cmpN");
+  nInput.addEventListener("input",()=>{
+    $("cmpNLabel").textContent=nInput.value;
+  });
+
+  function makeData(n,pattern){
+    const data=[];
+    for(let i=0;i<n;i++){
+      const x=-5+10*i/(n-1);
+      const noise=Math.sin(i*12.31)*1.4+Math.cos(i*4.17)*.5;
+      let y;
+      if(pattern==="linear")y=3*x+2+noise*.5;
+      else if(pattern==="quadratic")y=.8*x*x-2*x+noise;
+      else y=2*x+5*Math.sin(x)+noise;
+      data.push({x,y});
+    }
+    return data;
+  }
+
+  function mean(a){return a.reduce((s,v)=>s+v,0)/a.length;}
+
+  function fitLinear(train){
+    const mx=mean(train.map(p=>p.x));
+    const my=mean(train.map(p=>p.y));
+    const numerator=train.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0);
+    const denominator=train.reduce((s,p)=>s+(p.x-mx)**2,0);
+    const slope=numerator/denominator;
+    return x=>my+slope*(x-mx);
+  }
+
+  function fitKNN(train,k=5){
+    return x=>{
+      const nearest=train
+        .map(p=>({distance:Math.abs(p.x-x),y:p.y}))
+        .sort((a,b)=>a.distance-b.distance)
+        .slice(0,k);
+      return mean(nearest.map(p=>p.y));
+    };
+  }
+
+  function fitTree(train){
+    const sorted=[...train].sort((a,b)=>a.x-b.x);
+    let bestError=Infinity,bestSplit=0,leftMean=0,rightMean=0;
+
+    for(let i=2;i<sorted.length-2;i++){
+      const split=(sorted[i-1].x+sorted[i].x)/2;
+      const left=sorted.filter(p=>p.x<=split);
+      const right=sorted.filter(p=>p.x>split);
+      const lm=mean(left.map(p=>p.y));
+      const rm=mean(right.map(p=>p.y));
+      const error=left.reduce((s,p)=>s+(p.y-lm)**2,0)
+        +right.reduce((s,p)=>s+(p.y-rm)**2,0);
+      if(error<bestError){
+        bestError=error;
+        bestSplit=split;
+        leftMean=lm;
+        rightMean=rm;
+      }
+    }
+    return x=>x<=bestSplit?leftMean:rightMean;
+  }
+
+  function metrics(actual,predicted){
+    const avg=mean(actual);
+    const mae=mean(actual.map((v,i)=>Math.abs(v-predicted[i])));
+    const mse=mean(actual.map((v,i)=>(v-predicted[i])**2));
+    const total=actual.reduce((s,v)=>s+(v-avg)**2,0);
+    const residual=actual.reduce((s,v,i)=>s+(v-predicted[i])**2,0);
+    return {mae,rmse:Math.sqrt(mse),r2:total===0?0:1-residual/total};
+  }
+
+  function run(){
+    const data=makeData(Number(nInput.value),$("cmpPattern").value);
+    const split=Math.floor(data.length*.7);
+    const train=data.slice(0,split);
+    const test=data.slice(split);
+
+    const models=[
+      {name:"Linear Regression",predict:fitLinear(train)},
+      {name:"KNN Regression (k=5)",predict:fitKNN(train)},
+      {name:"Decision Tree (1 split)",predict:fitTree(train)}
+    ];
+
+    const results=models.map(model=>{
+      const predictions=test.map(p=>model.predict(p.x));
+      return {
+        name:model.name,
+        predictions,
+        metrics:metrics(test.map(p=>p.y),predictions)
+      };
+    });
+
+    const tbody=$("cmpTable").querySelector("tbody");
+    tbody.innerHTML="";
+    results.forEach(r=>{
+      const tr=document.createElement("tr");
+      [r.name,r.metrics.mae.toFixed(3),
+       r.metrics.rmse.toFixed(3),r.metrics.r2.toFixed(3)]
+       .forEach(value=>{
+         const td=document.createElement("td");
+         td.textContent=value;
+         tr.appendChild(td);
+       });
+      tbody.appendChild(tr);
+    });
+
+    const best=[...results].sort((a,b)=>a.metrics.rmse-b.metrics.rmse)[0];
+    $("cmpWinner").textContent=
+      "Lowest test RMSE: "+best.name+
+      " ("+best.metrics.rmse.toFixed(3)+"). Lower RMSE indicates smaller prediction errors on this test set.";
+
+    $("cmpStatus").textContent=
+      "Training observations: "+train.length+
+      " | Test observations: "+test.length+
+      " | All three models trained successfully.";
+
+    const canvas=$("cmpChart");
+    const ctx=canvas.getContext("2d");
+    const w=canvas.width,h=canvas.height;
+    ctx.clearRect(0,0,w,h);
+    const values=test.flatMap((p,i)=>[
+      p.y,...results.map(r=>r.predictions[i])
+    ]);
+    let min=Math.min(...values),max=Math.max(...values);
+    const pad=(max-min)*.12||1;
+    min-=pad;max+=pad;
+    const px=v=>55+(v-min)/(max-min)*(w-90);
+    const py=v=>h-40-(v-min)/(max-min)*(h-80);
+
+    ctx.strokeStyle="#888";
+    ctx.beginPath();
+    ctx.moveTo(55,20);ctx.lineTo(55,h-40);
+    ctx.lineTo(w-25,h-40);ctx.stroke();
+
+    ctx.strokeStyle="#777";
+    ctx.setLineDash([5,5]);
+    ctx.beginPath();ctx.moveTo(px(min),py(min));
+    ctx.lineTo(px(max),py(max));ctx.stroke();
+    ctx.setLineDash([]);
+
+    const colors=["#087fae","#e69a24","#8b5cf6"];
+    results.forEach((r,index)=>{
+      r.predictions.forEach((v,i)=>{
+        ctx.fillStyle=colors[index];
+        ctx.beginPath();
+        ctx.arc(px(test[i].y),py(v),4,0,Math.PI*2);
+        ctx.fill();
+      });
+    });
+
+    ctx.fillStyle="#172b45";
+    ctx.font="14px Arial";
+    ctx.fillText("Actual values →",w/2,h-8);
+    ctx.save();
+    ctx.translate(15,h/2);
+    ctx.rotate(-Math.PI/2);
+    ctx.fillText("Predicted values →",0,0);
+    ctx.restore();
+
+    ctx.fillStyle="#087fae";ctx.fillText("Linear Regression",70,18);
+    ctx.fillStyle="#e69a24";ctx.fillText("KNN",250,18);
+    ctx.fillStyle="#8b5cf6";ctx.fillText("Decision Tree",330,18);
+  }
+
+  $("runComparison").addEventListener("click",run);
+  run();
+})();
+</script>
+
 </body>
 </html>

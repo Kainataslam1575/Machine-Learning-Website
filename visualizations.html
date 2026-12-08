@@ -78,6 +78,273 @@ footer{text-align:center;padding:25px;background:#0c1c35;color:#a9bdd5}
 
 </section>
 
+<!-- 5. LOGISTIC REGRESSION -->
+<div class="panel">
+  <h2>5. Logistic Regression — Sigmoid Curve</h2>
+  <p>Change the steepness of the sigmoid curve and observe probability changes.</p>
+  <label>Steepness: <span id="sigVal">1</span></label><br>
+  <input id="sig" type="range" min="0.5" max="5" step="0.5" value="1">
+  <canvas id="sigCanvas" width="900" height="300"></canvas>
+  <p id="sigResult">Probability at x = 1</p>
+</div>
+
+<!-- 6. DECISION TREE -->
+<div class="panel">
+  <h2>6. Decision Tree — Decision Boundary</h2>
+  <p>Move the split threshold to classify observations into two groups.</p>
+  <label>Split threshold: <span id="treeVal">0</span></label><br>
+  <input id="tree" type="range" min="-4" max="4" step="0.2" value="0">
+  <canvas id="treeCanvas" width="900" height="300"></canvas>
+</div>
+
+<!-- 7. SUPPORT VECTOR MACHINE -->
+<div class="panel">
+  <h2>7. SVM — Separating Hyperplane</h2>
+  <p>Adjust the margin width around a separating decision boundary.</p>
+  <label>Margin: <span id="marginVal">1</span></label><br>
+  <input id="margin" type="range" min="0.2" max="3" step="0.1" value="1">
+  <canvas id="svmCanvas" width="900" height="300"></canvas>
+</div>
+
+<!-- 8. PCA -->
+<div class="panel">
+  <h2>8. PCA — 2D Projection</h2>
+  <p>Explore how changing the projection angle transforms data into a new coordinate system.</p>
+  <label>Projection angle: <span id="pcaVal">30</span>°</label><br>
+  <input id="pca" type="range" min="0" max="180" value="30">
+  <canvas id="pcaCanvas" width="900" height="300"></canvas>
+</div>
+
+<!-- 9. CONFUSION MATRIX -->
+<div class="panel">
+  <h2>9. Confusion Matrix — Classification Results</h2>
+  <p>Change the number of correct predictions and observe the matrix and accuracy.</p>
+  <label>Correct predictions: <span id="correctVal">80</span>%</label><br>
+  <input id="correct" type="range" min="50" max="100" value="80">
+  <canvas id="confCanvas" width="900" height="300"></canvas>
+  <p id="accuracyResult"></p>
+</div>
+
+<!-- 10. GRADIENT DESCENT -->
+<div class="panel">
+  <h2>10. Gradient Descent — Convergence</h2>
+  <p>Adjust the learning rate and observe the optimization path.</p>
+  <label>Learning rate: <span id="lrVal">0.1</span></label><br>
+  <input id="lr" type="range" min="0.01" max="0.5" step="0.01" value="0.1">
+  <canvas id="gdCanvas" width="900" height="300"></canvas>
+  <p id="gdResult"></p>
+</div>
+
+<!-- 11. BIAS VARIANCE -->
+<div class="panel">
+  <h2>11. Bias–Variance Trade-off</h2>
+  <p>Increase model complexity and observe the conceptual bias and variance curves.</p>
+  <label>Model complexity: <span id="complexityVal">5</span></label><br>
+  <input id="complexity" type="range" min="1" max="10" value="5">
+  <canvas id="bvCanvas" width="900" height="300"></canvas>
+  <p id="bvResult"></p>
+</div>
+
+<script>
+function drawAxes(ctx,w,h){
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle="#52647b";
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.moveTo(45,15); ctx.lineTo(45,h-35);
+  ctx.lineTo(w-20,h-35);
+  ctx.stroke();
+}
+
+function drawCurve(ctx,points,color){
+  ctx.strokeStyle=color;
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  points.forEach((p,i)=>{
+    if(i===0)ctx.moveTo(p[0],p[1]);
+    else ctx.lineTo(p[0],p[1]);
+  });
+  ctx.stroke();
+}
+
+// 5. Sigmoid
+function drawSigmoid(){
+  const c=document.getElementById("sigCanvas");
+  const ctx=c.getContext("2d"), w=c.width,h=c.height;
+  const a=Number(document.getElementById("sig").value);
+  document.getElementById("sigVal").textContent=a;
+  drawAxes(ctx,w,h);
+  let pts=[];
+  for(let x=-5;x<=5;x+=0.05){
+    const y=1/(1+Math.exp(-a*x));
+    pts.push([45+(x+5)*82,(h-35)-y*(h-65)]);
+  }
+  drawCurve(ctx,pts,"#08b9dc");
+  const probability=1/(1+Math.exp(-a));
+  document.getElementById("sigResult").textContent=
+    "Predicted probability at x = 1: "+(probability*100).toFixed(1)+"%";
+}
+
+// 6. Decision Tree
+const treePoints=Array.from({length:70},(_,i)=>{
+  const cls=i<35?0:1;
+  return {
+    x:cls===0?-2.5+Math.random()*2.5:Math.random()*2.5,
+    y:Math.random()*5-2.5,
+    cls
+  };
+});
+function drawTree(){
+  const c=document.getElementById("treeCanvas");
+  const ctx=c.getContext("2d"),w=c.width,h=c.height;
+  const split=Number(document.getElementById("tree").value);
+  document.getElementById("treeVal").textContent=split.toFixed(1);
+  drawAxes(ctx,w,h);
+  treePoints.forEach(p=>{
+    ctx.fillStyle=p.x<split?"#08b9dc":"#ffb547";
+    ctx.beginPath();
+    ctx.arc(45+(p.x+4)*100,(h-35)-(p.y+3)*42,6,0,Math.PI*2);
+    ctx.fill();
+  });
+  const sx=45+(split+4)*100;
+  ctx.strokeStyle="#ffffff";ctx.setLineDash([8,5]);
+  ctx.beginPath();ctx.moveTo(sx,15);ctx.lineTo(sx,h-35);ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+// 7. SVM
+function drawSVM(){
+  const c=document.getElementById("svmCanvas");
+  const ctx=c.getContext("2d"),w=c.width,h=c.height;
+  const m=Number(document.getElementById("margin").value);
+  document.getElementById("marginVal").textContent=m.toFixed(1);
+  drawAxes(ctx,w,h);
+  for(let i=0;i<25;i++){
+    let x=100+(i%5)*55,y=65+Math.floor(i/5)*32;
+    ctx.fillStyle="#08b9dc";
+    ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fill();
+    x+=430;y+=35;
+    ctx.fillStyle="#ffb547";
+    ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fill();
+  }
+  const center=450;
+  [center-m*45,center,center+m*45].forEach((x,i)=>{
+    ctx.strokeStyle=i===1?"#ffffff":"#a78bfa";
+    ctx.lineWidth=i===1?3:2;
+    ctx.setLineDash(i===1?[]:[8,6]);
+    ctx.beginPath();ctx.moveTo(x,15);ctx.lineTo(x,h-35);ctx.stroke();
+  });
+  ctx.setLineDash([]);
+}
+
+// 8. PCA
+const pcaPoints=Array.from({length:65},()=>{
+  const t=(Math.random()-.5)*5;
+  return {x:t+(Math.random()-.5)*1.1,y:t*0.7+(Math.random()-.5)*1.2};
+});
+function drawPCA(){
+  const c=document.getElementById("pcaCanvas");
+  const ctx=c.getContext("2d"),w=c.width,h=c.height;
+  const angle=Number(document.getElementById("pca").value)*Math.PI/180;
+  document.getElementById("pcaVal").textContent=document.getElementById("pca").value;
+  drawAxes(ctx,w,h);
+  pcaPoints.forEach(p=>{
+    const x=p.x*Math.cos(angle)+p.y*Math.sin(angle);
+    const y=-p.x*Math.sin(angle)+p.y*Math.cos(angle);
+    ctx.fillStyle="#08b9dc";
+    ctx.beginPath();
+    ctx.arc(450+x*55,150-y*35,5,0,Math.PI*2);
+    ctx.fill();
+  });
+  ctx.strokeStyle="#ffb547";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(450,150);
+  ctx.lineTo(450+130*Math.cos(angle),150-130*Math.sin(angle));
+  ctx.stroke();
+}
+
+// 9. Confusion Matrix
+function drawConfusion(){
+  const c=document.getElementById("confCanvas");
+  const ctx=c.getContext("2d"),w=c.width,h=c.height;
+  const correct=Number(document.getElementById("correct").value);
+  document.getElementById("correctVal").textContent=correct;
+  drawAxes(ctx,w,h);
+  const vals=[
+    [correct/2, (100-correct)/2],
+    [(100-correct)/2, correct/2]
+  ];
+  const labels=["True Positive","False Positive","False Negative","True Negative"];
+  let index=0;
+  vals.forEach((row,r)=>row.forEach((v,col)=>{
+    const x=230+col*230,y=55+r*95;
+    ctx.fillStyle=v>=25?"#087c91":"#a45d25";
+    ctx.fillRect(x,y,190,75);
+    ctx.fillStyle="#ffffff";
+    ctx.font="16px Arial";
+    ctx.fillText(labels[index++],x+10,y+25);
+    ctx.fillText(v.toFixed(1)+"%",x+10,y+52);
+  }));
+  document.getElementById("accuracyResult").textContent=
+    "Illustrative classification accuracy: "+correct+"%";
+}
+
+// 10. Gradient Descent
+function drawGD(){
+  const c=document.getElementById("gdCanvas");
+  const ctx=c.getContext("2d"),w=c.width,h=c.height;
+  const lr=Number(document.getElementById("lr").value);
+  document.getElementById("lrVal").textContent=lr.toFixed(2);
+  drawAxes(ctx,w,h);
+  let x=5,pts=[];
+  for(let i=0;i<45;i++){
+    pts.push([45+i*18,(h-35)-Math.min(25,x*x)*9]);
+    x=x-lr*2*x;
+  }
+  drawCurve(ctx,pts,"#08b9dc");
+  document.getElementById("gdResult").textContent=
+    "Final parameter after 45 iterations: "+x.toFixed(5);
+}
+
+// 11. Bias Variance
+function drawBV(){
+  const c=document.getElementById("bvCanvas");
+  const ctx=c.getContext("2d"),w=c.width,h=c.height;
+  const complexity=Number(document.getElementById("complexity").value);
+  document.getElementById("complexityVal").textContent=complexity;
+  drawAxes(ctx,w,h);
+  let bias=[],variance=[],total=[];
+  for(let x=1;x<=10;x+=0.1){
+    const b=100/(x*x+1);
+    const v=2*x*x;
+    bias.push([45+x*80,(h-35)-b*2]);
+    variance.push([45+x*80,(h-35)-v*1.5]);
+    total.push([45+x*80,(h-35)-(b+v*0.5)*1.3]);
+  }
+  drawCurve(ctx,bias,"#08b9dc");
+  drawCurve(ctx,variance,"#ffb547");
+  drawCurve(ctx,total,"#a78bfa");
+  document.getElementById("bvResult").textContent=
+    "Selected complexity: "+complexity+
+    ". The curves are conceptual illustrations, not measured model errors.";
+}
+
+["sig","tree","margin","pca","correct","lr","complexity"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",{
+    sig:drawSigmoid,tree:drawTree,margin:drawSVM,
+    pca:drawPCA,correct:drawConfusion,lr:drawGD,
+    complexity:drawBV
+  }[id]);
+});
+
+drawSigmoid();
+drawTree();
+drawSVM();
+drawPCA();
+drawConfusion();
+drawGD();
+drawBV();
+</script>
+
 <footer>
 <p>Machine Learning Website Competition 2026</p>
 <p>From Mathematical Knowledge to Interactive Digital Artifacts</p>

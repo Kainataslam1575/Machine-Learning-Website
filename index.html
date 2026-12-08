@@ -414,6 +414,151 @@ header > .main-navigation {
     }
 }
 
+/* INTERACTIVE REGRESSION HERO */
+.hero {
+  display: grid !important;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 38px;
+  min-height: 690px;
+  padding: 65px 6%;
+}
+
+.hero-content {
+  max-width: 620px;
+}
+
+.hero-equation {
+  display: none;
+}
+
+.regression-widget {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 23px;
+  border: 1px solid rgba(82,220,255,.35);
+  border-radius: 18px;
+  background: linear-gradient(145deg,rgba(13,31,57,.97),rgba(5,15,31,.98));
+  box-shadow: 0 20px 65px rgba(0,0,0,.35), 0 0 35px rgba(45,160,255,.10);
+}
+
+.widget-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #8faacb;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.live-dot {
+  color: #55e6b0;
+}
+
+.regression-widget h2 {
+  margin: 12px 0 4px;
+  font-size: 23px;
+  color: #f4f8ff;
+}
+
+.widget-description,
+.widget-note {
+  color: #a9bad3;
+  font-size: 12px;
+}
+
+#regressionCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 15px 0;
+  border-radius: 10px;
+  background: #071326;
+  border: 1px solid #1c3b5d;
+}
+
+.control-row {
+  margin: 15px 0;
+}
+
+.control-row label {
+  display: flex;
+  justify-content: space-between;
+  color: #dceaff;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.control-row label strong {
+  color: #52dcff;
+}
+
+.control-row input {
+  width: 100%;
+  accent-color: #52dcff;
+  cursor: pointer;
+}
+
+.model-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.model-results div {
+  padding: 12px;
+  border-radius: 9px;
+  background: #102442;
+  border: 1px solid #24466b;
+  min-width: 0;
+}
+
+.model-results span {
+  display: block;
+  color: #91aaca;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.model-results strong {
+  display: block;
+  color: #52dcff;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.widget-note {
+  margin-bottom: 0;
+  font-size: 10px;
+}
+
+@media(max-width:900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 55px 6%;
+    gap: 30px;
+  }
+  .hero-content {
+    max-width: 100%;
+  }
+}
+
+@media(max-width:600px) {
+  .regression-widget {
+    padding: 15px;
+  }
+  .regression-widget h2 {
+    font-size: 20px;
+  }
+  .model-results strong {
+    font-size: 12px;
+  }
+}
+
 </style>
 </head>
 
@@ -455,6 +600,7 @@ header > .main-navigation {
 
 <main>
 
+
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="tag">MATH 461 · MACHINE LEARNING WEBSITE COMPETITION 2026</div>
@@ -467,15 +613,35 @@ header > .main-navigation {
     <a class="btn" href="#learning">ENTER THE LABORATORY ↗</a>
     <a class="btn-outline" href="algorithms.html">Explore Algorithms</a>
   </div>
-  <div class="hero-equation">
-    ∇J(θ) = 0
-    <br>
-    P(y|x)
-    <br>
-    f(x) → ŷ
-    <small>MATHEMATICAL INTELLIGENCE</small>
+
+  <div class="regression-widget">
+    <div class="widget-top">
+      <span>LIVE MATHEMATICAL EXPERIMENT</span>
+      <span class="live-dot">● LIVE</span>
+    </div>
+    <h2>Linear Regression Studio</h2>
+    <p class="widget-description">Adjust the model and observe how the best-fit line changes.</p>
+
+    <canvas id="regressionCanvas" width="620" height="300"></canvas>
+
+    <div class="control-row">
+      <label for="slopeControl">Slope (m): <strong id="slopeValue">2.0</strong></label>
+      <input id="slopeControl" type="range" min="-2" max="4" step="0.1" value="2">
+    </div>
+
+    <div class="control-row">
+      <label for="interceptControl">Intercept (c): <strong id="interceptValue">3.0</strong></label>
+      <input id="interceptControl" type="range" min="-5" max="10" step="0.5" value="3">
+    </div>
+
+    <div class="model-results">
+      <div><span>MODEL</span><strong id="equationValue">y = 2.0x + 3.0</strong></div>
+      <div><span>MEAN SQUARED ERROR</span><strong id="mseValue">—</strong></div>
+    </div>
+    <p class="widget-note">Blue points = observed data · Cyan line = model prediction</p>
   </div>
 </section>
+
 
 <div class="stats">
   <div class="stat"><strong>16</strong><span>Learning Spaces</span></div>
@@ -648,6 +814,114 @@ header > .main-navigation {
   <p>Developed for the MATH 461 Machine Learning Website Competition 2026</p>
   <p><strong>Mathematics • Artificial Intelligence • Digital Innovation</strong></p>
 </footer>
+
+<script>
+(function () {
+  const canvas = document.getElementById("regressionCanvas");
+  const slopeControl = document.getElementById("slopeControl");
+  const interceptControl = document.getElementById("interceptControl");
+
+  if (!canvas || !slopeControl || !interceptControl) return;
+
+  const ctx = canvas.getContext("2d");
+
+  const points = [
+    {x:1, y:5.2},
+    {x:2, y:6.8},
+    {x:3, y:9.5},
+    {x:4, y:10.1},
+    {x:5, y:13.4},
+    {x:6, y:14.2},
+    {x:7, y:17.5},
+    {x:8, y:18.1}
+  ];
+
+  function drawGraph() {
+    const m = Number(slopeControl.value);
+    const c = Number(interceptControl.value);
+
+    const W = canvas.width;
+    const H = canvas.height;
+    const left = 48, right = 18, top = 18, bottom = 35;
+    const plotW = W - left - right;
+    const plotH = H - top - bottom;
+
+    const xPixel = x => left + (x / 10) * plotW;
+    const yPixel = y => top + ((22 - y) / 26) * plotH;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#071326";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "#1b3858";
+    ctx.lineWidth = 1;
+    ctx.fillStyle = "#9bb2ce";
+    ctx.font = "11px Arial";
+
+    for (let y = -4; y <= 20; y += 4) {
+      const py = yPixel(y);
+      ctx.beginPath();
+      ctx.moveTo(left, py);
+      ctx.lineTo(W-right, py);
+      ctx.stroke();
+      ctx.fillText(y, 12, py+4);
+    }
+
+    for (let x = 0; x <= 10; x += 2) {
+      const px = xPixel(x);
+      ctx.beginPath();
+      ctx.moveTo(px, top);
+      ctx.lineTo(px, H-bottom);
+      ctx.stroke();
+      ctx.fillText(x, px-3, H-12);
+    }
+
+    // Prediction line
+    ctx.beginPath();
+    ctx.strokeStyle = "#52dcff";
+    ctx.lineWidth = 3;
+    ctx.moveTo(xPixel(0), yPixel(m*0+c));
+    ctx.lineTo(xPixel(10), yPixel(m*10+c));
+    ctx.stroke();
+
+    // Observed data points and residual lines
+    points.forEach(p => {
+      const predicted = m*p.x+c;
+
+      ctx.beginPath();
+      ctx.setLineDash([4,4]);
+      ctx.strokeStyle = "rgba(255,190,90,.55)";
+      ctx.moveTo(xPixel(p.x), yPixel(p.y));
+      ctx.lineTo(xPixel(p.x), yPixel(predicted));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.fillStyle = "#79aaff";
+      ctx.arc(xPixel(p.x), yPixel(p.y), 5, 0, Math.PI*2);
+      ctx.fill();
+      ctx.strokeStyle = "#d9eaff";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    const mse = points.reduce((sum,p) => {
+      return sum + Math.pow(p.y-(m*p.x+c), 2);
+    }, 0) / points.length;
+
+    document.getElementById("slopeValue").textContent = m.toFixed(1);
+    document.getElementById("interceptValue").textContent = c.toFixed(1);
+    document.getElementById("equationValue").textContent =
+      "y = " + m.toFixed(1) + "x + " + c.toFixed(1);
+    document.getElementById("mseValue").textContent = mse.toFixed(3);
+  }
+
+  slopeControl.addEventListener("input", drawGraph);
+  interceptControl.addEventListener("input", drawGraph);
+
+  drawGraph();
+})();
+</script>
 
 <script src="script.js"></script>
 </body>

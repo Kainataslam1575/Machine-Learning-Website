@@ -450,5 +450,203 @@ drawKNN();
 generateClusters();
 drawSurface();
 </script>
+  
+<!-- INTERACTIVE 3D VISUALIZATION LAB -->
+<section id="interactive-3d" style="padding:30px 3%;color:#f4f7ff">
+  <h1>Interactive 3D Machine Learning Visualizations</h1>
+  <p>Use your mouse to rotate, zoom and explore these mathematical models.</p>
+
+  <div class="three-card">
+    <h2>1. 3D Data Scatter Plot</h2>
+    <p>Explore the relationship between three numerical features.</p>
+    <div id="plot3d1" class="plot3d"></div>
+  </div>
+
+  <div class="three-card">
+    <h2>2. 3D Mathematical Surface</h2>
+    <p>Explore the function z = sin(x) × cos(y).</p>
+    <div id="plot3d2" class="plot3d"></div>
+  </div>
+
+  <div class="three-card">
+    <h2>3. PCA — 3D Feature Projection</h2>
+    <p>Visualize observations in a reduced three-dimensional feature space.</p>
+    <div id="plot3d3" class="plot3d"></div>
+  </div>
+
+  <div class="three-card">
+    <h2>4. K-Means — 3D Clustering</h2>
+    <p>Explore three illustrative groups and their cluster centers.</p>
+    <div id="plot3d4" class="plot3d"></div>
+  </div>
+
+  <div class="three-card">
+    <h2>5. SVM — 3D Decision Boundary</h2>
+    <p>Explore a separating plane and sample observations.</p>
+    <div id="plot3d5" class="plot3d"></div>
+  </div>
+</section>
+
+<style>
+.three-card{
+  background:#101f35;
+  border:1px solid #294565;
+  border-radius:14px;
+  padding:18px;
+  margin:25px 0;
+}
+.three-card h2{color:#62d5f5}
+.plot3d{
+  width:100%;
+  height:430px;
+  background:#fff;
+  border-radius:10px;
+  overflow:hidden;
+}
+@media(max-width:600px){
+  .plot3d{height:330px}
+}
+</style>
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+(function(){
+  if(typeof Plotly==="undefined"){
+    document.querySelectorAll(".plot3d").forEach(el=>{
+      el.innerHTML="<p style='padding:20px;color:#222'>3D library could not load. Please check your internet connection and refresh.</p>";
+    });
+    return;
+  }
+
+  const layout=(title)=>({
+    title:{text:title,font:{color:"#172b45"}},
+    paper_bgcolor:"#ffffff",
+    plot_bgcolor:"#ffffff",
+    font:{color:"#172b45"},
+    margin:{l:0,r:0,b:0,t:50},
+    scene:{
+      xaxis:{title:"Feature X"},
+      yaxis:{title:"Feature Y"},
+      zaxis:{title:"Feature Z"},
+      camera:{eye:{x:1.6,y:1.6,z:1.2}}
+    }
+  });
+
+  const config={responsive:true,displaylogo:false};
+
+  // 1. 3D Scatter Plot
+  const sx=[],sy=[],sz=[],sc=[];
+  for(let i=0;i<90;i++){
+    const group=i%3;
+    sx.push(Math.random()*2+group*3);
+    sy.push(Math.random()*2+group*2);
+    sz.push(Math.random()*3+group);
+    sc.push(group);
+  }
+
+  Plotly.newPlot("plot3d1",[{
+    type:"scatter3d",mode:"markers",
+    x:sx,y:sy,z:sz,
+    marker:{size:5,color:sc,colorscale:"Viridis",opacity:.85}
+  }],layout("3D Data Scatter Plot"),config);
+
+  // 2. Mathematical Surface
+  const gx=[],gy=[],gz=[];
+  for(let i=0;i<=30;i++){
+    const x=-3+i*.2;
+    const row=[];
+    gx.push(x);
+    for(let j=0;j<=30;j++){
+      const y=-3+j*.2;
+      if(i===0)gy.push(y);
+      row.push(Math.sin(x)*Math.cos(y));
+    }
+    gz.push(row);
+  }
+
+  Plotly.newPlot("plot3d2",[{
+    type:"surface",x:gx,y:gy,z:gz,
+    colorscale:"Viridis",
+    showscale:true
+  }],layout("z = sin(x) × cos(y)"),config);
+
+  // 3. PCA 3D Projection (illustrative transformed data)
+  const px=[],py=[],pz=[];
+  for(let i=0;i<100;i++){
+    const t=(Math.random()-.5)*6;
+    px.push(t+(Math.random()-.5));
+    py.push(t*.7+(Math.random()-.5)*1.5);
+    pz.push(t*.4+(Math.random()-.5)*1.2);
+  }
+
+  Plotly.newPlot("plot3d3",[{
+    type:"scatter3d",mode:"markers",
+    x:px,y:py,z:pz,
+    marker:{size:5,color:pz,colorscale:"Plasma"}
+  }],layout("Illustrative PCA Feature Space"),config);
+
+  // 4. K-Means 3D Clusters
+  const centers=[[-3,-2,-1],[3,2,1],[0,4,3]];
+  const traces=[];
+  centers.forEach((center,k)=>{
+    const x=[],y=[],z=[];
+    for(let i=0;i<35;i++){
+      x.push(center[0]+(Math.random()-.5)*2);
+      y.push(center[1]+(Math.random()-.5)*2);
+      z.push(center[2]+(Math.random()-.5)*2);
+    }
+    traces.push({
+      type:"scatter3d",mode:"markers",
+      name:"Cluster "+(k+1),x,y,z,
+      marker:{size:5}
+    });
+    traces.push({
+      type:"scatter3d",mode:"markers",
+      name:"Center "+(k+1),
+      x:[center[0]],y:[center[1]],z:[center[2]],
+      marker:{size:10,symbol:"diamond",color:"#111111"}
+    });
+  });
+
+  Plotly.newPlot("plot3d4",traces,layout("Illustrative K-Means Clusters"),config);
+
+  // 5. SVM 3D Decision Boundary
+  const xx=[],yy=[],zz=[];
+  for(let i=0;i<=20;i++){
+    const x=-3+i*.3;
+    xx.push(x);
+    const row=[];
+    for(let j=0;j<=20;j++){
+      const y=-3+j*.3;
+      if(i===0)yy.push(y);
+      row.push(.5*x-.4*y);
+    }
+    zz.push(row);
+  }
+
+  const bx=[],by=[],bz=[],bc=[];
+  for(let i=0;i<50;i++){
+    const x=Math.random()*5-2.5;
+    const y=Math.random()*5-2.5;
+    const z=.5*x-.4*y+(i%2===0?1:-1)*(1+Math.random());
+    bx.push(x);by.push(y);bz.push(z);bc.push(i%2);
+  }
+
+  Plotly.newPlot("plot3d5",[
+    {
+      type:"surface",x:xx,y:yy,z:zz,
+      opacity:.65,colorscale:"Blues",
+      showscale:false,name:"Decision plane"
+    },
+    {
+      type:"scatter3d",mode:"markers",
+      x:bx,y:by,z:bz,
+      marker:{size:5,color:bc,colorscale:"Portland"},
+      name:"Observations"
+    }
+  ],layout("Illustrative SVM Separating Plane"),config);
+})();
+</script>
+
 </body>
 </html>

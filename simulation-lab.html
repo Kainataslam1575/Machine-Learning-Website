@@ -173,5 +173,193 @@ regression();
 bayes();
 knn();
 </script>
+  
+<section id="extra-simulations" style="padding:30px 3%;color:#f4f7ff">
+  <h1>Advanced Computational Simulation Lab</h1>
+  <p>Experiment with mathematical concepts behind Machine Learning algorithms.</p>
+
+  <div class="sim-card">
+    <h2>6. Logistic Regression Probability Simulator</h2>
+    <p>Explore how the input value and model weight affect the predicted probability.</p>
+    <label>Input x: <b id="logXVal">2</b></label>
+    <input id="logX" type="range" min="-10" max="10" value="2" step=".5">
+    <label>Weight w: <b id="logWVal">1</b></label>
+    <input id="logW" type="range" min="-3" max="3" value="1" step=".1">
+    <p id="logResult"></p>
+  </div>
+
+  <div class="sim-card">
+    <h2>7. Decision Tree — Gini Impurity</h2>
+    <p>Change the proportion of Class A to calculate Gini impurity.</p>
+    <label>Class A: <b id="giniVal">50</b>%</label>
+    <input id="gini" type="range" min="0" max="100" value="50">
+    <p id="giniResult"></p>
+  </div>
+
+  <div class="sim-card">
+    <h2>8. Entropy Calculator</h2>
+    <p>Explore uncertainty in a two-class dataset.</p>
+    <label>Class A: <b id="entropyVal">50</b>%</label>
+    <input id="entropy" type="range" min="0" max="100" value="50">
+    <p id="entropyResult"></p>
+  </div>
+
+  <div class="sim-card">
+    <h2>9. PCA — Explained Variance Simulator</h2>
+    <p>Adjust correlation between two standardized features and observe their principal component variance.</p>
+    <label>Feature correlation: <b id="corrVal">0.5</b></label>
+    <input id="corr" type="range" min="-0.99" max="0.99" step=".01" value=".5">
+    <p id="pcaResult"></p>
+  </div>
+
+  <div class="sim-card">
+    <h2>10. Bias–Variance Trade-off Simulator</h2>
+    <p>Adjust model complexity to explore conceptual bias, variance and total error.</p>
+    <label>Model complexity: <b id="biasVal">5</b></label>
+    <input id="bias" type="range" min="1" max="10" value="5">
+    <p id="biasResult"></p>
+    <canvas id="biasChart" width="800" height="260"></canvas>
+  </div>
+</section>
+
+<style>
+.sim-card{
+  background:#101f35;
+  border:1px solid #315070;
+  border-radius:14px;
+  padding:22px;
+  margin:24px 0;
+}
+.sim-card h2{color:#64d8f5;margin-top:0}
+.sim-card p{line-height:1.7}
+.sim-card input[type=range]{
+  display:block;
+  width:100%;
+  margin:14px 0 22px;
+  accent-color:#16b9dd;
+}
+.sim-card canvas{
+  width:100%;
+  max-width:800px;
+  background:#fff;
+  border-radius:8px;
+}
+</style>
+
+<script>
+(function(){
+  const get=id=>document.getElementById(id);
+  const set=(id,value)=>get(id).textContent=value;
+
+  // 6. Logistic Regression
+  function logistic(){
+    const x=Number(get("logX").value);
+    const w=Number(get("logW").value);
+    const z=w*x;
+    const p=1/(1+Math.exp(-z));
+    set("logXVal",x);
+    set("logWVal",w.toFixed(1));
+    get("logResult").innerHTML=
+      "z = wx = "+z.toFixed(2)+
+      "<br>Probability = 1 / (1 + e<sup>−z</sup>)"+
+      "<br><b>Predicted probability: "+(p*100).toFixed(2)+
+      "%</b><br>Predicted class: "+(p>=.5?"Class 1":"Class 0");
+  }
+
+  // 7. Gini Impurity
+  function gini(){
+    const p=Number(get("gini").value)/100;
+    const q=1-p;
+    const result=1-p*p-q*q;
+    set("giniVal",Math.round(p*100));
+    get("giniResult").innerHTML=
+      "Gini = 1 − p² − q²"+
+      "<br>= 1 − "+p.toFixed(2)+"² − "+q.toFixed(2)+"²"+
+      "<br><b>Gini Impurity = "+result.toFixed(4)+"</b>"+
+      "<br>"+(result===0?"Pure node": "Lower impurity means a purer node.");
+  }
+
+  // 8. Entropy
+  function entropy(){
+    const p=Number(get("entropy").value)/100;
+    const q=1-p;
+    const term=v=>v===0?0:-v*Math.log2(v);
+    const result=term(p)+term(q);
+    set("entropyVal",Math.round(p*100));
+    get("entropyResult").innerHTML=
+      "H = −p log₂(p) − q log₂(q)"+
+      "<br><b>Entropy = "+result.toFixed(4)+" bits</b>"+
+      "<br>"+(result===0?"No uncertainty: one class only.":"Maximum binary entropy is 1 bit when both classes are equally likely.");
+  }
+
+  // 9. PCA Explained Variance
+  function pca(){
+    const r=Number(get("corr").value);
+    const first=(1+Math.abs(r))/2;
+    const second=(1-Math.abs(r))/2;
+    set("corrVal",r.toFixed(2));
+    get("pcaResult").innerHTML=
+      "Eigenvalues: λ₁ = "+(1+Math.abs(r)).toFixed(3)+
+      ", λ₂ = "+(1-Math.abs(r)).toFixed(3)+
+      "<br><b>PC1 explained variance: "+(first*100).toFixed(2)+"%</b>"+
+      "<br>PC2 explained variance: "+(second*100).toFixed(2)+"%"+
+      "<br>Variance retained by PC1: "+(first*100).toFixed(2)+"%";
+  }
+
+  // 10. Bias–Variance
+  function biasVariance(){
+    const c=Number(get("bias").value);
+    const bias=100/(c*c);
+    const variance=2*c;
+    const noise=2;
+    const total=bias+variance+noise;
+    set("biasVal",c);
+    get("biasResult").innerHTML=
+      "Conceptual bias²: "+bias.toFixed(2)+
+      "<br>Conceptual variance: "+variance.toFixed(2)+
+      "<br>Noise: "+noise.toFixed(2)+
+      "<br><b>Total error: "+total.toFixed(2)+"</b>";
+
+    const canvas=get("biasChart");
+    const ctx=canvas.getContext("2d");
+    const w=canvas.width,h=canvas.height;
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle="#555";
+    ctx.beginPath();
+    ctx.moveTo(45,15);ctx.lineTo(45,h-35);
+    ctx.lineTo(w-15,h-35);ctx.stroke();
+
+    function draw(fn,color){
+      ctx.beginPath();
+      ctx.strokeStyle=color;ctx.lineWidth=3;
+      for(let i=1;i<=10;i++){
+        const x=45+(i-1)*73;
+        const y=h-35-fn(i)*1.7;
+        if(i===1)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+    draw(i=>100/(i*i),"#087fca");
+    draw(i=>2*i,"#ef9b28");
+    draw(i=>100/(i*i)+2*i+2,"#8b5cf6");
+
+    ctx.fillStyle="#172b45";
+    ctx.font="13px Arial";
+    ctx.fillText("Blue: Bias²",65,20);
+    ctx.fillText("Orange: Variance",190,20);
+    ctx.fillText("Purple: Total error",340,20);
+    ctx.fillText("Model complexity →",w-180,h-8);
+  }
+
+  ["logX","logW"].forEach(id=>get(id).addEventListener("input",logistic));
+  get("gini").addEventListener("input",gini);
+  get("entropy").addEventListener("input",entropy);
+  get("corr").addEventListener("input",pca);
+  get("bias").addEventListener("input",biasVariance);
+
+  logistic();gini();entropy();pca();biasVariance();
+})();
+</script>
+
 </body>
 </html>
